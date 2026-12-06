@@ -107,7 +107,7 @@ uv run python run_all.py free        # all free analyses + figures, about 1 minu
 | `results/figures/` | the four figures (`src/make_figures.py`) |
 | `notes/my_notes.pdf` | my reading notes on the paper |
 | `writing/` | my verdict, interpretation and explainer text (inserted verbatim into the pages) |
-| `tests/` | tests for the metering proxy and analysis scripts |
+| `tests/` | offline test of the metering proxy |
 
 ## Technical details
 
