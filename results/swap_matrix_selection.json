@@ -1,0 +1,77 @@
+{
+  "rule": "last single-entry snapshot in steps 166-330 assigned to the family by the TF-IDF matcher; else last single-entry snapshot anywhere",
+  "entries": {
+    "compose_horizontal": {
+      "step": 33,
+      "epoch": 1,
+      "selection": "existing (already evaluated with 1-stage)",
+      "matcher_predicted_task": "211",
+      "matcher_sim": 0.752,
+      "matcher_family": "compose_horizontal",
+      "task_streamed_at_step": "211",
+      "family_streamed_at_step": "compose_horizontal",
+      "entry_text": "Convert both inputs to mutable grids, detect each connected object in the right grid, mark the center cell of every such object with a designated color, then place the original left grid and the annotated right grid side-by-side in a single horizontally concatenated canvas.",
+      "eval_dir": "results/runs/gpt54_fresh_check/full33/eval_ep1_1s"
+    },
+    "detect_color_property": {
+      "step": 326,
+      "epoch": 10,
+      "selection": "epochs 6-10",
+      "matcher_predicted_task": "226",
+      "matcher_sim": 0.862,
+      "matcher_family": "detect_color_property",
+      "task_streamed_at_step": "226",
+      "family_streamed_at_step": "detect_color_property",
+      "entry_text": "Extract connected objects, then for each object conditionally transform only those of a target color by drawing a border of a specified color around them while leaving all other objects unchanged.",
+      "eval_dir": "results/runs/gpt54_fresh_check/swap/eval_swap_detect_color_property"
+    },
+    "detect_inside_frame_relation": {
+      "step": 325,
+      "epoch": 10,
+      "selection": "epochs 6-10",
+      "matcher_predicted_task": "228",
+      "matcher_sim": 0.814,
+      "matcher_family": "detect_inside_frame_relation",
+      "task_streamed_at_step": "228",
+      "family_streamed_at_step": "detect_inside_frame_relation",
+      "entry_text": "Extract objects, identify the largest object as a surrounding frame, remove the frame and all objects outside it, then for each object strictly inside the frame clear its center mark while leaving the rest of the object intact.",
+      "eval_dir": "results/runs/gpt54_fresh_check/swap/eval_swap_detect_inside_frame_relation"
+    },
+    "detect_key_marker_rule": {
+      "step": 328,
+      "epoch": 10,
+      "selection": "epochs 6-10",
+      "matcher_predicted_task": "206",
+      "matcher_sim": 0.866,
+      "matcher_family": "detect_key_marker_rule",
+      "task_streamed_at_step": "203",
+      "family_streamed_at_step": "detect_key_marker_rule",
+      "entry_text": "Treat the top-left cell as a control marker: extract connected objects, skip the object containing that cell, and if the marker color is not the designated keep signal then erase every other object's cells from the grid while preserving the marker cell itself.",
+      "eval_dir": "results/runs/gpt54_fresh_check/swap/eval_swap_detect_key_marker_rule"
+    },
+    "detect_largest_objects_select": {
+      "step": 330,
+      "epoch": 10,
+      "selection": "existing (already evaluated with 1-stage)",
+      "matcher_predicted_task": "222",
+      "matcher_sim": 0.744,
+      "matcher_family": "detect_largest_objects_select",
+      "task_streamed_at_step": "234",
+      "family_streamed_at_step": "detect_largest_objects_select",
+      "entry_text": "Identify all objects, compute the maximum object size, and erase every object whose size is smaller than that maximum while leaving all largest objects unchanged; ties for largest are all preserved.",
+      "eval_dir": "results/runs/gpt54_fresh_check/full33/eval_ep10_1s"
+    },
+    "group_by_shape_then_select": {
+      "step": 321,
+      "epoch": 10,
+      "selection": "epochs 6-10",
+      "matcher_predicted_task": "246",
+      "matcher_sim": 0.325,
+      "matcher_family": "group_by_shape_then_select",
+      "task_streamed_at_step": "246",
+      "family_streamed_at_step": "group_by_shape_then_select",
+      "entry_text": "Extract connected objects, compute a translation-invariant shape signature for each from its normalized cell coordinates, identify the most frequent signature, erase all objects whose signature differs from that majority shape, and recolor the surviving majority-shape objects to a fixed color.",
+      "eval_dir": "results/runs/gpt54_fresh_check/swap/eval_swap_group_by_shape_then_select"
+    }
+  }
+}

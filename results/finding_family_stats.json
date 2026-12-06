@@ -1,0 +1,293 @@
+{
+  "method": "Per-task score: archived = share of the 10 samples solved; fresh = 0/1 (one sample).\nFor each source (archived, fresh), caller (2-stage, 1-stage) and epoch (10: target = family of the step-330\ntask; 1: target = family of the step-33 task):",
+  "targets": {
+    "epoch10": "detect_largest_objects_select",
+    "epoch1": "compose_horizontal"
+  },
+  "note": "archived no-memory is in-sample; fresh = one consolidation, one sample per task and arm",
+  "archived_10_samples": {
+    "epoch10_two_stage": {
+      "n_target": 8,
+      "n_others": 25,
+      "gap_raw": {
+        "estimate": 59.8,
+        "ci95_bootstrap": [
+          31.5,
+          81.0
+        ],
+        "p_label_permutation": 0.0003
+      },
+      "gap_did": {
+        "estimate": 52.8,
+        "ci95_bootstrap": [
+          26.1,
+          80.5
+        ],
+        "p_label_permutation": 0.0053
+      },
+      "decomposition": {
+        "overall_change_vs_nomem": -20.0,
+        "change_target": 20.0,
+        "change_target_ci95": [
+          0.0,
+          42.5
+        ],
+        "change_others": -32.8,
+        "change_others_ci95": [
+          -50.0,
+          -14.8
+        ],
+        "contribution_target": 4.8,
+        "contribution_others": -24.8
+      }
+    },
+    "epoch10_one_stage": {
+      "n_target": 8,
+      "n_others": 25,
+      "gap_raw": {
+        "estimate": 59.7,
+        "ci95_bootstrap": [
+          39.1,
+          77.7
+        ],
+        "p_label_permutation": 0.0002
+      },
+      "gap_did": {
+        "estimate": 52.8,
+        "ci95_bootstrap": [
+          26.9,
+          80.2
+        ],
+        "p_label_permutation": 0.0038
+      },
+      "decomposition": {
+        "overall_change_vs_nomem": -11.2,
+        "change_target": 28.8,
+        "change_target_ci95": [
+          8.8,
+          51.2
+        ],
+        "change_others": -24.0,
+        "change_others_ci95": [
+          -40.0,
+          -8.0
+        ],
+        "contribution_target": 7.0,
+        "contribution_others": -18.2
+      }
+    },
+    "epoch1_two_stage": {
+      "n_target": 7,
+      "n_others": 26,
+      "gap_raw": {
+        "estimate": 42.4,
+        "ci95_bootstrap": [
+          26.4,
+          57.6
+        ],
+        "p_label_permutation": 0.0076
+      },
+      "gap_did": {
+        "estimate": 36.9,
+        "ci95_bootstrap": [
+          11.6,
+          63.1
+        ],
+        "p_label_permutation": 0.0323
+      },
+      "decomposition": {
+        "overall_change_vs_nomem": -3.3,
+        "change_target": 25.7,
+        "change_target_ci95": [
+          4.3,
+          47.1
+        ],
+        "change_others": -11.2,
+        "change_others_ci95": [
+          -26.2,
+          3.8
+        ],
+        "contribution_target": 5.5,
+        "contribution_others": -8.8
+      }
+    },
+    "epoch1_one_stage": {
+      "n_target": 7,
+      "n_others": 26,
+      "gap_raw": {
+        "estimate": 36.6,
+        "ci95_bootstrap": [
+          23.1,
+          50.5
+        ],
+        "p_label_permutation": 0.0101
+      },
+      "gap_did": {
+        "estimate": 31.1,
+        "ci95_bootstrap": [
+          9.1,
+          53.2
+        ],
+        "p_label_permutation": 0.0039
+      },
+      "decomposition": {
+        "overall_change_vs_nomem": 11.2,
+        "change_target": 35.7,
+        "change_target_ci95": [
+          14.3,
+          57.1
+        ],
+        "change_others": 4.6,
+        "change_others_ci95": [
+          -2.7,
+          11.9
+        ],
+        "contribution_target": 7.6,
+        "contribution_others": 3.6
+      }
+    }
+  },
+  "fresh_1_sample": {
+    "epoch10_two_stage": {
+      "n_target": 8,
+      "n_others": 25,
+      "gap_raw": {
+        "estimate": 42.5,
+        "ci95_bootstrap": [
+          5.0,
+          79.5
+        ],
+        "p_label_permutation": 0.0374
+      },
+      "gap_did": {
+        "estimate": 27.5,
+        "ci95_bootstrap": [
+          -5.0,
+          56.0
+        ],
+        "p_label_permutation": 0.2186
+      },
+      "decomposition": {
+        "overall_change_vs_nomem": -33.3,
+        "change_target": -12.5,
+        "change_target_ci95": [
+          -37.5,
+          0.0
+        ],
+        "change_others": -40.0,
+        "change_others_ci95": [
+          -60.0,
+          -20.0
+        ],
+        "contribution_target": -3.0,
+        "contribution_others": -30.3
+      }
+    },
+    "epoch10_one_stage": {
+      "n_target": 8,
+      "n_others": 25,
+      "gap_raw": {
+        "estimate": 59.5,
+        "ci95_bootstrap": [
+          30.0,
+          84.0
+        ],
+        "p_label_permutation": 0.0049
+      },
+      "gap_did": {
+        "estimate": 44.5,
+        "ci95_bootstrap": [
+          -1.0,
+          90.0
+        ],
+        "p_label_permutation": 0.0652
+      },
+      "decomposition": {
+        "overall_change_vs_nomem": -21.2,
+        "change_target": 12.5,
+        "change_target_ci95": [
+          -25.0,
+          50.0
+        ],
+        "change_others": -32.0,
+        "change_others_ci95": [
+          -52.0,
+          -16.0
+        ],
+        "contribution_target": 3.0,
+        "contribution_others": -24.2
+      }
+    },
+    "epoch1_two_stage": {
+      "n_target": 7,
+      "n_others": 26,
+      "gap_raw": {
+        "estimate": 39.6,
+        "ci95_bootstrap": [
+          3.3,
+          69.2
+        ],
+        "p_label_permutation": 0.0956
+      },
+      "gap_did": {
+        "estimate": 29.7,
+        "ci95_bootstrap": [
+          -23.6,
+          84.1
+        ],
+        "p_label_permutation": 0.3569
+      },
+      "decomposition": {
+        "overall_change_vs_nomem": -9.1,
+        "change_target": 14.3,
+        "change_target_ci95": [
+          -28.6,
+          57.1
+        ],
+        "change_others": -15.4,
+        "change_others_ci95": [
+          -42.3,
+          11.5
+        ],
+        "contribution_target": 3.0,
+        "contribution_others": -12.1
+      }
+    },
+    "epoch1_one_stage": {
+      "n_target": 7,
+      "n_others": 26,
+      "gap_raw": {
+        "estimate": 42.3,
+        "ci95_bootstrap": [
+          23.1,
+          61.5
+        ],
+        "p_label_permutation": 0.0672
+      },
+      "gap_did": {
+        "estimate": 32.4,
+        "ci95_bootstrap": [
+          -3.8,
+          72.5
+        ],
+        "p_label_permutation": 0.2295
+      },
+      "decomposition": {
+        "overall_change_vs_nomem": 3.0,
+        "change_target": 28.6,
+        "change_target_ci95": [
+          0.0,
+          57.1
+        ],
+        "change_others": -3.8,
+        "change_others_ci95": [
+          -23.1,
+          15.4
+        ],
+        "contribution_target": 6.1,
+        "contribution_others": -3.0
+      }
+    }
+  },
+  "fresh_run": "results/runs/gpt54_fresh_check/full33"
+}

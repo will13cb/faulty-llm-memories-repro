@@ -1,0 +1,13 @@
+# Paths that must NOT be uploaded to any Hub repo (dataset or Space) until scrubbed.
+# Scrub = remove tokens, API keys, emails, usernames, the AWS account ID and IAM username, and /home paths
+# (-> relative or <HOME>), then run src/secret_scan.py and show the findings before upload.
+agent_traces/
+logs/
+# never uploaded
+.env
+aws/
+awscliv2.zip
+.venv/
+external/
+__pycache__/
+SUBMISSION_CHECKLIST.md

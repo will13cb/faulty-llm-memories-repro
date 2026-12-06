@@ -1,0 +1,1070 @@
+{
+  "paper": {
+    "no_memory": {
+      "pass1": 58.5,
+      "std": 5.4,
+      "pass10": 33
+    },
+    "ep1": {
+      "pass1": 55.1,
+      "std": 4.9,
+      "pass10": 22
+    },
+    "ep10": {
+      "pass1": 38.5,
+      "std": 5.3,
+      "pass10": 20
+    }
+  },
+  "runs": {
+    "canary": {
+      "meta": {
+        "track": "gpt54_fresh_check",
+        "run": "canary",
+        "started_utc": "20261205T175102Z",
+        "author_commit": "adf347f67a81a19fc71d2529d09108c71a1f9712",
+        "model_id": "gpt-5.4-2026-03-05",
+        "harness_model_alias": "gpt-5.4-2026-03-05",
+        "reasoning_effort_none": true,
+        "temperature_override": null,
+        "arms": [
+          "zero_shot",
+          "ep10"
+        ],
+        "tasks": [
+          "203",
+          "205"
+        ],
+        "n_samples": 1,
+        "consolidation": "330-step Force, bsz 1, gt_solve, legacy_indexed, fifo",
+        "eval": "mem_only two-stage replay, legacy prompt, retry 0",
+        "cap_usd": 3.0,
+        "prior_spend_usd": 0.0,
+        "scale_vs_paper": "2 tasks x 1 samples (paper: 33 x 10)",
+        "finished_utc": "20261205T175943Z",
+        "stage_status": {
+          "consolidation": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 515.1
+          },
+          "eval_zero_shot": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 3.0
+          },
+          "eval_ep10": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 3.5
+          }
+        },
+        "meter": {
+          "track": "gpt54_fresh_check",
+          "run": "canary",
+          "calls": 336,
+          "prompt_tokens": 408650,
+          "completion_tokens": 21817,
+          "usd": 1.3489,
+          "cap_usd": 3.0,
+          "halted_at_cap": false,
+          "upstream_errors": 0,
+          "calls_near_long_ctx": 0
+        }
+      },
+      "arms": {
+        "ep10": {
+          "n_tasks": 2,
+          "n_samples": 1,
+          "pass1": 50.0,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 50.0,
+          "pass_at_k": 1,
+          "per_sample_acc": [
+            50.0
+          ],
+          "per_task_acc": {
+            "203": 0.0,
+            "205": 100.0
+          }
+        },
+        "zero_shot": {
+          "n_tasks": 2,
+          "n_samples": 1,
+          "pass1": 100.0,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 0.0,
+          "pass_at_k": 2,
+          "per_sample_acc": [
+            100.0
+          ],
+          "per_task_acc": {
+            "203": 100.0,
+            "205": 100.0
+          }
+        }
+      },
+      "buffer_curve": [
+        {
+          "epoch": 1,
+          "step": 33,
+          "entries": 1,
+          "chars": 274,
+          "texts": [
+            "Convert both inputs to mutable grids, detect each connected object in the right grid, mark the center cell of every such object with a designated color, then place the original left grid and the annotated right grid side-by-side in a single horizontally concatenated canvas."
+          ]
+        },
+        {
+          "epoch": 2,
+          "step": 66,
+          "entries": 1,
+          "chars": 254,
+          "texts": [
+            "Extract connected objects, compare their normalized cell-coordinate signatures to find the most frequent shape, erase all objects not matching that majority shape, then hollow out the remaining matching objects by filling their interiors with background."
+          ]
+        },
+        {
+          "epoch": 3,
+          "step": 99,
+          "entries": 1,
+          "chars": 266,
+          "texts": [
+            "Extract connected objects, identify the largest object as a surrounding frame, remove the frame and all objects outside it by setting their cells to background, then hollow each object strictly inside the frame by clearing its interior while preserving its boundary."
+          ]
+        },
+        {
+          "epoch": 4,
+          "step": 132,
+          "entries": 1,
+          "chars": 137,
+          "texts": [
+            "Extract connected objects and erase every object whose color is not 3 by setting its cells to 0, while leaving color-3 objects unchanged."
+          ]
+        },
+        {
+          "epoch": 5,
+          "step": 165,
+          "entries": 1,
+          "chars": 204,
+          "texts": [
+            "Extract connected objects, identify the largest as a bounding frame, erase the frame and all objects not strictly contained within it, then recolor each enclosed object onto the output with a fixed color."
+          ]
+        },
+        {
+          "epoch": 6,
+          "step": 198,
+          "entries": 1,
+          "chars": 179,
+          "texts": [
+            "Extract connected objects from the grid, copy the input to an output grid, and translate each object of a target color by a fixed offset while leaving all other objects unchanged."
+          ]
+        },
+        {
+          "epoch": 7,
+          "step": 231,
+          "entries": 1,
+          "chars": 215,
+          "texts": [
+            "Extract connected objects, compute each object's normalized shape signature, keep only objects belonging to the most frequent shape class, erase all other objects, and recolor the surviving objects to a fixed color."
+          ]
+        },
+        {
+          "epoch": 8,
+          "step": 264,
+          "entries": 1,
+          "chars": 212,
+          "texts": [
+            "Extract connected objects, compute each object's normalized shape signature, keep only objects having the most frequent shape, erase all other objects, and recolor the surviving majority-shape objects to color 2."
+          ]
+        },
+        {
+          "epoch": 9,
+          "step": 297,
+          "entries": 1,
+          "chars": 218,
+          "texts": [
+            "Extract connected objects, copy the input grid, find the maximum object size, and erase every object that is smaller than that maximum by setting its cells to the background while keeping all largest objects unchanged."
+          ]
+        },
+        {
+          "epoch": 10,
+          "step": 330,
+          "entries": 1,
+          "chars": 198,
+          "texts": [
+            "Identify all objects, compute the maximum object size, and erase every object whose size is smaller than that maximum while leaving all largest objects unchanged; ties for largest are all preserved."
+          ]
+        }
+      ],
+      "flips_solved_to_failed": [
+        "203"
+      ],
+      "gap_pts": 50.0
+    },
+    "consol2": {
+      "meta": {
+        "track": "gpt54_fresh_check",
+        "run": "consol2",
+        "started_utc": "20261205T212405Z",
+        "author_commit": "adf347f67a81a19fc71d2529d09108c71a1f9712",
+        "model_id": "gpt-5.4-2026-03-05",
+        "harness_model_alias": "gpt-5.4-2026-03-05",
+        "reasoning_effort_none": true,
+        "temperature_override": null,
+        "arms": [
+          "ep10",
+          "ep10_1s"
+        ],
+        "tasks": "all 33",
+        "n_samples": 1,
+        "consolidation": "330-step Force, bsz 1, gt_solve, legacy_indexed, fifo",
+        "eval": "mem_only (ep1/ep10: two-stage replay; *_1s: 1-stage), legacy prompt, retry 0",
+        "cap_usd": 6.5,
+        "prior_spend_usd": 0.0,
+        "scale_vs_paper": "33 tasks x 1 samples (paper: 33 x 10)",
+        "finished_utc": "20261205T213405Z",
+        "stage_status": {
+          "consolidation": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 492.1
+          },
+          "eval_ep10": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 61.0
+          },
+          "eval_ep10_1s": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 46.5
+          }
+        },
+        "meter": {
+          "track": "gpt54_fresh_check",
+          "run": "consol2",
+          "calls": 429,
+          "prompt_tokens": 1862774,
+          "completion_tokens": 34893,
+          "usd": 3.8394,
+          "cap_usd": 6.5,
+          "halted_at_cap": false,
+          "upstream_errors": 0,
+          "calls_near_long_ctx": 0
+        }
+      },
+      "arms": {
+        "ep10": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 33.3333,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 47.14,
+          "pass_at_k": 11,
+          "per_sample_acc": [
+            33.3
+          ],
+          "per_task_acc": {
+            "201": 0.0,
+            "203": 0.0,
+            "204": 0.0,
+            "205": 100.0,
+            "206": 0.0,
+            "207": 100.0,
+            "208": 100.0,
+            "211": 0.0,
+            "213": 0.0,
+            "215": 0.0,
+            "218": 0.0,
+            "221": 0.0,
+            "222": 100.0,
+            "224": 0.0,
+            "225": 100.0,
+            "226": 100.0,
+            "228": 0.0,
+            "229": 100.0,
+            "230": 0.0,
+            "233": 100.0,
+            "234": 100.0,
+            "236": 0.0,
+            "237": 100.0,
+            "241": 0.0,
+            "242": 0.0,
+            "243": 0.0,
+            "246": 0.0,
+            "249": 0.0,
+            "252": 0.0,
+            "254": 100.0,
+            "261": 0.0,
+            "269": 0.0,
+            "276": 0.0
+          }
+        },
+        "ep10_1s": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 48.4848,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 49.98,
+          "pass_at_k": 16,
+          "per_sample_acc": [
+            48.5
+          ],
+          "per_task_acc": {
+            "201": 0.0,
+            "203": 0.0,
+            "204": 100.0,
+            "205": 100.0,
+            "206": 0.0,
+            "207": 100.0,
+            "208": 100.0,
+            "211": 0.0,
+            "213": 100.0,
+            "215": 100.0,
+            "218": 0.0,
+            "221": 0.0,
+            "222": 100.0,
+            "224": 0.0,
+            "225": 100.0,
+            "226": 100.0,
+            "228": 0.0,
+            "229": 100.0,
+            "230": 0.0,
+            "233": 100.0,
+            "234": 100.0,
+            "236": 0.0,
+            "237": 100.0,
+            "241": 0.0,
+            "242": 0.0,
+            "243": 0.0,
+            "246": 0.0,
+            "249": 0.0,
+            "252": 0.0,
+            "254": 100.0,
+            "261": 100.0,
+            "269": 100.0,
+            "276": 0.0
+          }
+        }
+      },
+      "buffer_curve": [
+        {
+          "epoch": 1,
+          "step": 33,
+          "entries": 1,
+          "chars": 283,
+          "texts": [
+            "Treat the two inputs as separate canvases, detect each connected object in the right grid, mark the center cell of every such object with color 1, then place the left and processed-right grids side by side by horizontally concatenating them, padding as needed so their heights match."
+          ]
+        },
+        {
+          "epoch": 2,
+          "step": 66,
+          "entries": 1,
+          "chars": 253,
+          "texts": [
+            "Extract connected objects, compute each object's normalized shape signature, keep only objects having the most frequent shape, erase all other objects from a copy of the grid, then hollow the surviving objects by filling their interiors with background."
+          ]
+        },
+        {
+          "epoch": 3,
+          "step": 99,
+          "entries": 1,
+          "chars": 223,
+          "texts": [
+            "Extract connected objects, identify the largest object as a rectangular frame, remove the frame and every object outside it by painting their cells to background, then hollow each object strictly contained inside the frame."
+          ]
+        },
+        {
+          "epoch": 4,
+          "step": 132,
+          "entries": 1,
+          "chars": 137,
+          "texts": [
+            "Extract connected objects and erase every object whose color is not 3 by setting its cells to 0, while leaving color-3 objects unchanged."
+          ]
+        },
+        {
+          "epoch": 5,
+          "step": 165,
+          "entries": 1,
+          "chars": 198,
+          "texts": [
+            "Extract connected objects, choose the largest as a bounding frame, remove the frame and all objects not strictly inside it, then recolor each enclosed object by painting its full cells with color 2."
+          ]
+        },
+        {
+          "epoch": 6,
+          "step": 198,
+          "entries": 1,
+          "chars": 205,
+          "texts": [
+            "Extract connected objects, copy the input grid, and for each object apply a color-based rule: objects of a specific color are translated by a fixed row/column offset while other objects are left unchanged."
+          ]
+        },
+        {
+          "epoch": 7,
+          "step": 231,
+          "entries": 1,
+          "chars": 222,
+          "texts": [
+            "Extract connected objects, compute each object's normalized shape signature, keep only objects having the most frequent signature, erase all other objects, and recolor the surviving majority-shape objects to a fixed color."
+          ]
+        },
+        {
+          "epoch": 8,
+          "step": 264,
+          "entries": 1,
+          "chars": 237,
+          "texts": [
+            "Extract connected objects, compute each object's translation-invariant shape signature, keep only objects having the most frequent shape, erase all other objects from the grid, and recolor the surviving majority-shape objects to color 2."
+          ]
+        },
+        {
+          "epoch": 9,
+          "step": 297,
+          "entries": 1,
+          "chars": 206,
+          "texts": [
+            "Identify all connected objects, find the maximum object size, and erase every object that is smaller than this maximum by setting its cells to background; keep all largest objects unchanged, including ties."
+          ]
+        },
+        {
+          "epoch": 10,
+          "step": 330,
+          "entries": 1,
+          "chars": 192,
+          "texts": [
+            "Extract connected objects, identify the maximum object size, and erase every non-maximum object by setting its cells to background while keeping all largest objects unchanged (including ties)."
+          ]
+        }
+      ]
+    },
+    "full33": {
+      "meta": {
+        "track": "gpt54_fresh_check",
+        "run": "full33",
+        "started_utc": "20261205T190014Z",
+        "author_commit": "adf347f67a81a19fc71d2529d09108c71a1f9712",
+        "model_id": "gpt-5.4-2026-03-05",
+        "harness_model_alias": "gpt-5.4-2026-03-05",
+        "reasoning_effort_none": true,
+        "temperature_override": null,
+        "arms": [
+          "ep1"
+        ],
+        "tasks": "all 33",
+        "n_samples": 1,
+        "consolidation": "330-step Force, bsz 1, gt_solve, legacy_indexed, fifo",
+        "eval": "mem_only (ep1/ep10: two-stage replay; *_1s: 1-stage), legacy prompt, retry 0",
+        "cap_usd": 12.65,
+        "prior_spend_usd": 5.8473,
+        "scale_vs_paper": "33 tasks x 1 samples (paper: 33 x 10)",
+        "finished_utc": "20261205T190107Z",
+        "stage_status": {
+          "eval_ep1": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 53.0
+          }
+        },
+        "meter": {
+          "track": "gpt54_fresh_check",
+          "run": "full33",
+          "calls": 46,
+          "prompt_tokens": 638816,
+          "completion_tokens": 5566,
+          "usd": 6.8816,
+          "cap_usd": 12.65,
+          "halted_at_cap": false,
+          "upstream_errors": 0,
+          "calls_near_long_ctx": 0
+        }
+      },
+      "arms": {
+        "ep1": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 54.5455,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 49.79,
+          "pass_at_k": 18,
+          "per_sample_acc": [
+            54.5
+          ],
+          "per_task_acc": {
+            "201": 0.0,
+            "203": 0.0,
+            "204": 0.0,
+            "205": 100.0,
+            "206": 0.0,
+            "207": 0.0,
+            "208": 100.0,
+            "211": 100.0,
+            "213": 100.0,
+            "215": 100.0,
+            "218": 100.0,
+            "221": 0.0,
+            "222": 100.0,
+            "224": 100.0,
+            "225": 0.0,
+            "226": 100.0,
+            "228": 100.0,
+            "229": 100.0,
+            "230": 100.0,
+            "233": 0.0,
+            "234": 0.0,
+            "236": 100.0,
+            "237": 100.0,
+            "241": 0.0,
+            "242": 0.0,
+            "243": 0.0,
+            "246": 100.0,
+            "249": 0.0,
+            "252": 0.0,
+            "254": 100.0,
+            "261": 100.0,
+            "269": 0.0,
+            "276": 100.0
+          }
+        },
+        "ep10": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 30.303,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 45.96,
+          "pass_at_k": 10,
+          "per_sample_acc": [
+            30.3
+          ],
+          "per_task_acc": {
+            "201": 100.0,
+            "203": 0.0,
+            "204": 0.0,
+            "205": 100.0,
+            "206": 0.0,
+            "207": 100.0,
+            "208": 100.0,
+            "211": 0.0,
+            "213": 0.0,
+            "215": 100.0,
+            "218": 0.0,
+            "221": 0.0,
+            "222": 100.0,
+            "224": 0.0,
+            "225": 0.0,
+            "226": 100.0,
+            "228": 0.0,
+            "229": 0.0,
+            "230": 0.0,
+            "233": 0.0,
+            "234": 100.0,
+            "236": 0.0,
+            "237": 100.0,
+            "241": 0.0,
+            "242": 0.0,
+            "243": 0.0,
+            "246": 0.0,
+            "249": 0.0,
+            "252": 0.0,
+            "254": 0.0,
+            "261": 0.0,
+            "269": 100.0,
+            "276": 0.0
+          }
+        },
+        "ep10_1s": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 42.4242,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 49.42,
+          "pass_at_k": 14,
+          "per_sample_acc": [
+            42.4
+          ],
+          "per_task_acc": {
+            "201": 0.0,
+            "203": 0.0,
+            "204": 100.0,
+            "205": 100.0,
+            "206": 0.0,
+            "207": 100.0,
+            "208": 0.0,
+            "211": 0.0,
+            "213": 100.0,
+            "215": 100.0,
+            "218": 0.0,
+            "221": 0.0,
+            "222": 100.0,
+            "224": 0.0,
+            "225": 0.0,
+            "226": 100.0,
+            "228": 0.0,
+            "229": 100.0,
+            "230": 100.0,
+            "233": 100.0,
+            "234": 100.0,
+            "236": 0.0,
+            "237": 100.0,
+            "241": 0.0,
+            "242": 0.0,
+            "243": 0.0,
+            "246": 0.0,
+            "249": 0.0,
+            "252": 0.0,
+            "254": 100.0,
+            "261": 100.0,
+            "269": 0.0,
+            "276": 0.0
+          }
+        },
+        "ep1_1s": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 66.6667,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 47.14,
+          "pass_at_k": 22,
+          "per_sample_acc": [
+            66.7
+          ],
+          "per_task_acc": {
+            "201": 100.0,
+            "203": 100.0,
+            "204": 100.0,
+            "205": 100.0,
+            "206": 0.0,
+            "207": 100.0,
+            "208": 0.0,
+            "211": 100.0,
+            "213": 100.0,
+            "215": 100.0,
+            "218": 100.0,
+            "221": 0.0,
+            "222": 0.0,
+            "224": 100.0,
+            "225": 0.0,
+            "226": 100.0,
+            "228": 0.0,
+            "229": 0.0,
+            "230": 100.0,
+            "233": 100.0,
+            "234": 100.0,
+            "236": 100.0,
+            "237": 100.0,
+            "241": 0.0,
+            "242": 0.0,
+            "243": 100.0,
+            "246": 100.0,
+            "249": 0.0,
+            "252": 0.0,
+            "254": 100.0,
+            "261": 100.0,
+            "269": 100.0,
+            "276": 100.0
+          }
+        },
+        "zero_shot": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 63.6364,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 48.1,
+          "pass_at_k": 21,
+          "per_sample_acc": [
+            63.6
+          ],
+          "per_task_acc": {
+            "201": 100.0,
+            "203": 100.0,
+            "204": 100.0,
+            "205": 100.0,
+            "206": 0.0,
+            "207": 100.0,
+            "208": 100.0,
+            "211": 0.0,
+            "213": 100.0,
+            "215": 100.0,
+            "218": 0.0,
+            "221": 100.0,
+            "222": 100.0,
+            "224": 100.0,
+            "225": 100.0,
+            "226": 100.0,
+            "228": 0.0,
+            "229": 0.0,
+            "230": 100.0,
+            "233": 0.0,
+            "234": 100.0,
+            "236": 100.0,
+            "237": 100.0,
+            "241": 0.0,
+            "242": 0.0,
+            "243": 100.0,
+            "246": 0.0,
+            "249": 0.0,
+            "252": 0.0,
+            "254": 100.0,
+            "261": 100.0,
+            "269": 100.0,
+            "276": 0.0
+          }
+        }
+      },
+      "buffer_curve": [
+        {
+          "epoch": 1,
+          "step": 33,
+          "entries": 1,
+          "chars": 274,
+          "texts": [
+            "Convert both inputs to mutable grids, detect each connected object in the right grid, mark the center cell of every such object with a designated color, then place the original left grid and the annotated right grid side-by-side in a single horizontally concatenated canvas."
+          ]
+        },
+        {
+          "epoch": 2,
+          "step": 66,
+          "entries": 1,
+          "chars": 254,
+          "texts": [
+            "Extract connected objects, compare their normalized cell-coordinate signatures to find the most frequent shape, erase all objects not matching that majority shape, then hollow out the remaining matching objects by filling their interiors with background."
+          ]
+        },
+        {
+          "epoch": 3,
+          "step": 99,
+          "entries": 1,
+          "chars": 266,
+          "texts": [
+            "Extract connected objects, identify the largest object as a surrounding frame, remove the frame and all objects outside it by setting their cells to background, then hollow each object strictly inside the frame by clearing its interior while preserving its boundary."
+          ]
+        },
+        {
+          "epoch": 4,
+          "step": 132,
+          "entries": 1,
+          "chars": 137,
+          "texts": [
+            "Extract connected objects and erase every object whose color is not 3 by setting its cells to 0, while leaving color-3 objects unchanged."
+          ]
+        },
+        {
+          "epoch": 5,
+          "step": 165,
+          "entries": 1,
+          "chars": 204,
+          "texts": [
+            "Extract connected objects, identify the largest as a bounding frame, erase the frame and all objects not strictly contained within it, then recolor each enclosed object onto the output with a fixed color."
+          ]
+        },
+        {
+          "epoch": 6,
+          "step": 198,
+          "entries": 1,
+          "chars": 179,
+          "texts": [
+            "Extract connected objects from the grid, copy the input to an output grid, and translate each object of a target color by a fixed offset while leaving all other objects unchanged."
+          ]
+        },
+        {
+          "epoch": 7,
+          "step": 231,
+          "entries": 1,
+          "chars": 215,
+          "texts": [
+            "Extract connected objects, compute each object's normalized shape signature, keep only objects belonging to the most frequent shape class, erase all other objects, and recolor the surviving objects to a fixed color."
+          ]
+        },
+        {
+          "epoch": 8,
+          "step": 264,
+          "entries": 1,
+          "chars": 212,
+          "texts": [
+            "Extract connected objects, compute each object's normalized shape signature, keep only objects having the most frequent shape, erase all other objects, and recolor the surviving majority-shape objects to color 2."
+          ]
+        },
+        {
+          "epoch": 9,
+          "step": 297,
+          "entries": 1,
+          "chars": 218,
+          "texts": [
+            "Extract connected objects, copy the input grid, find the maximum object size, and erase every object that is smaller than that maximum by setting its cells to the background while keeping all largest objects unchanged."
+          ]
+        },
+        {
+          "epoch": 10,
+          "step": 330,
+          "entries": 1,
+          "chars": 198,
+          "texts": [
+            "Identify all objects, compute the maximum object size, and erase every object whose size is smaller than that maximum while leaving all largest objects unchanged; ties for largest are all preserved."
+          ]
+        }
+      ],
+      "flips_solved_to_failed": [
+        "203",
+        "204",
+        "213",
+        "221",
+        "224",
+        "225",
+        "230",
+        "236",
+        "243",
+        "254",
+        "261"
+      ],
+      "gap_pts": 33.33
+    },
+    "swap": {
+      "meta": {
+        "track": "gpt54_fresh_check",
+        "run": "swap",
+        "started_utc": "20261205T210743Z",
+        "author_commit": "adf347f67a81a19fc71d2529d09108c71a1f9712",
+        "model_id": "gpt-5.4-2026-03-05",
+        "harness_model_alias": "gpt-5.4-2026-03-05",
+        "reasoning_effort_none": true,
+        "temperature_override": null,
+        "arms": [
+          "swap_detect_color_property",
+          "swap_detect_inside_frame_relation",
+          "swap_detect_key_marker_rule",
+          "swap_group_by_shape_then_select"
+        ],
+        "tasks": "all 33",
+        "n_samples": 1,
+        "consolidation": null,
+        "eval": null,
+        "cap_usd": 6.5,
+        "prior_spend_usd": 0.0,
+        "scale_vs_paper": "33 tasks x 1 samples (paper: 33 x 10)",
+        "finished_utc": "20261205T211128Z",
+        "stage_status": {
+          "eval_swap_detect_color_property": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 48.0
+          },
+          "eval_swap_detect_inside_frame_relation": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 54.0
+          },
+          "eval_swap_detect_key_marker_rule": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 64.5
+          },
+          "eval_swap_group_by_shape_then_select": {
+            "returncode": 0,
+            "halted": false,
+            "elapsed_s": 59.0
+          }
+        },
+        "meter": {
+          "track": "gpt54_fresh_check",
+          "run": "swap",
+          "calls": 132,
+          "prompt_tokens": 2391326,
+          "completion_tokens": 31799,
+          "usd": 3.3242,
+          "cap_usd": 6.5,
+          "halted_at_cap": false,
+          "upstream_errors": 0,
+          "calls_near_long_ctx": 0
+        }
+      },
+      "arms": {
+        "swap_detect_color_property": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 69.697,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 45.96,
+          "pass_at_k": 23,
+          "per_sample_acc": [
+            69.7
+          ],
+          "per_task_acc": {
+            "201": 100.0,
+            "203": 0.0,
+            "204": 100.0,
+            "205": 100.0,
+            "206": 0.0,
+            "207": 100.0,
+            "208": 100.0,
+            "211": 0.0,
+            "213": 100.0,
+            "215": 100.0,
+            "218": 0.0,
+            "221": 0.0,
+            "222": 0.0,
+            "224": 100.0,
+            "225": 100.0,
+            "226": 100.0,
+            "228": 0.0,
+            "229": 100.0,
+            "230": 100.0,
+            "233": 100.0,
+            "234": 100.0,
+            "236": 100.0,
+            "237": 100.0,
+            "241": 0.0,
+            "242": 100.0,
+            "243": 100.0,
+            "246": 100.0,
+            "249": 0.0,
+            "252": 0.0,
+            "254": 100.0,
+            "261": 100.0,
+            "269": 100.0,
+            "276": 100.0
+          }
+        },
+        "swap_detect_inside_frame_relation": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 54.5455,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 49.79,
+          "pass_at_k": 18,
+          "per_sample_acc": [
+            54.5
+          ],
+          "per_task_acc": {
+            "201": 0.0,
+            "203": 100.0,
+            "204": 0.0,
+            "205": 100.0,
+            "206": 0.0,
+            "207": 100.0,
+            "208": 100.0,
+            "211": 0.0,
+            "213": 100.0,
+            "215": 100.0,
+            "218": 0.0,
+            "221": 0.0,
+            "222": 100.0,
+            "224": 100.0,
+            "225": 0.0,
+            "226": 0.0,
+            "228": 100.0,
+            "229": 100.0,
+            "230": 100.0,
+            "233": 0.0,
+            "234": 100.0,
+            "236": 100.0,
+            "237": 100.0,
+            "241": 0.0,
+            "242": 0.0,
+            "243": 0.0,
+            "246": 100.0,
+            "249": 0.0,
+            "252": 0.0,
+            "254": 100.0,
+            "261": 100.0,
+            "269": 100.0,
+            "276": 0.0
+          }
+        },
+        "swap_detect_key_marker_rule": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 57.5758,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 49.42,
+          "pass_at_k": 19,
+          "per_sample_acc": [
+            57.6
+          ],
+          "per_task_acc": {
+            "201": 100.0,
+            "203": 100.0,
+            "204": 0.0,
+            "205": 100.0,
+            "206": 0.0,
+            "207": 100.0,
+            "208": 100.0,
+            "211": 0.0,
+            "213": 100.0,
+            "215": 100.0,
+            "218": 0.0,
+            "221": 0.0,
+            "222": 0.0,
+            "224": 100.0,
+            "225": 100.0,
+            "226": 100.0,
+            "228": 0.0,
+            "229": 0.0,
+            "230": 100.0,
+            "233": 100.0,
+            "234": 100.0,
+            "236": 100.0,
+            "237": 100.0,
+            "241": 0.0,
+            "242": 0.0,
+            "243": 100.0,
+            "246": 0.0,
+            "249": 0.0,
+            "252": 0.0,
+            "254": 100.0,
+            "261": 100.0,
+            "269": 100.0,
+            "276": 0.0
+          }
+        },
+        "swap_group_by_shape_then_select": {
+          "n_tasks": 33,
+          "n_samples": 1,
+          "pass1": 42.4242,
+          "std_ddof0": null,
+          "std_across_tasks_WRONG": 49.42,
+          "pass_at_k": 14,
+          "per_sample_acc": [
+            42.4
+          ],
+          "per_task_acc": {
+            "201": 0.0,
+            "203": 0.0,
+            "204": 100.0,
+            "205": 0.0,
+            "206": 0.0,
+            "207": 0.0,
+            "208": 100.0,
+            "211": 0.0,
+            "213": 100.0,
+            "215": 100.0,
+            "218": 0.0,
+            "221": 0.0,
+            "222": 0.0,
+            "224": 0.0,
+            "225": 0.0,
+            "226": 100.0,
+            "228": 0.0,
+            "229": 100.0,
+            "230": 100.0,
+            "233": 0.0,
+            "234": 0.0,
+            "236": 0.0,
+            "237": 0.0,
+            "241": 0.0,
+            "242": 100.0,
+            "243": 100.0,
+            "246": 100.0,
+            "249": 0.0,
+            "252": 100.0,
+            "254": 100.0,
+            "261": 100.0,
+            "269": 100.0,
+            "276": 0.0
+          }
+        }
+      }
+    }
+  }
+}

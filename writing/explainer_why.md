@@ -1,0 +1,2 @@
+<!-- explainer_why.md: the "Why this concept" section of the Explainer Space (README and page). Write below this line. -->
+A memory entry is useful when it keeps the conditions that make a lesson apply. Rewriting can blur those conditions, so a strategy for one kind of task may fail on another. In my two fresh runs, an automatic matcher found that the entry described the same family as the latest task in 288/330 and 295/330 steps. Use the slider to follow those matches, then compare how each frozen entry performs across task families.

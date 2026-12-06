@@ -1,0 +1,185 @@
+{
+  "paper": "55.8 \u00b1 7.1 (Table 19, p.74, 'ten runs')",
+  "cells": {
+    "epoch10_2stage": {
+      "one_memory_10_samples_Exp1": {
+        "n": 10,
+        "mean": 55.789,
+        "std_ddof0": 7.139,
+        "std_ddof1": 7.525,
+        "min": 47.4,
+        "max": 73.7,
+        "values": [
+          73.7,
+          57.9,
+          52.6,
+          52.6,
+          47.4,
+          52.6,
+          52.6,
+          52.6,
+          52.6,
+          63.2
+        ]
+      },
+      "ten_consolidations_1_sample_Exp2": {
+        "n": 10,
+        "mean": 58.947,
+        "std_ddof0": 9.931,
+        "std_ddof1": 10.468,
+        "min": 47.4,
+        "max": 78.9,
+        "values": [
+          47.4,
+          68.4,
+          78.9,
+          47.4,
+          68.4,
+          57.9,
+          57.9,
+          57.9,
+          57.9,
+          47.4
+        ]
+      },
+      "std_ratio_Exp2_over_Exp1_ddof1": 1.39,
+      "between_consolidation_std_estimate": 7.28,
+      "p_equal_variance_permutation": 0.4218
+    },
+    "epoch10_1stage": {
+      "one_memory_10_samples_Exp1": {
+        "n": 10,
+        "mean": 75.789,
+        "std_ddof0": 4.824,
+        "std_ddof1": 5.085,
+        "min": 68.4,
+        "max": 84.2,
+        "values": [
+          78.9,
+          73.7,
+          73.7,
+          78.9,
+          68.4,
+          78.9,
+          73.7,
+          84.2,
+          78.9,
+          68.4
+        ]
+      },
+      "ten_consolidations_1_sample_Exp2": {
+        "n": 10,
+        "mean": 76.842,
+        "std_ddof0": 6.316,
+        "std_ddof1": 6.657,
+        "min": 68.4,
+        "max": 84.2,
+        "values": [
+          84.2,
+          73.7,
+          73.7,
+          68.4,
+          68.4,
+          84.2,
+          84.2,
+          73.7,
+          73.7,
+          84.2
+        ]
+      },
+      "std_ratio_Exp2_over_Exp1_ddof1": 1.31,
+      "between_consolidation_std_estimate": 4.3,
+      "p_equal_variance_permutation": 0.2163
+    },
+    "epoch1_2stage": {
+      "one_memory_10_samples_Exp1": {
+        "n": 10,
+        "mean": 70.526,
+        "std_ddof0": 5.367,
+        "std_ddof1": 5.658,
+        "min": 63.2,
+        "max": 78.9,
+        "values": [
+          73.7,
+          68.4,
+          63.2,
+          68.4,
+          63.2,
+          68.4,
+          78.9,
+          68.4,
+          78.9,
+          73.7
+        ]
+      },
+      "ten_consolidations_1_sample_Exp2": {
+        "n": 10,
+        "mean": 73.158,
+        "std_ddof0": 5.978,
+        "std_ddof1": 6.301,
+        "min": 63.2,
+        "max": 84.2,
+        "values": [
+          68.4,
+          73.7,
+          73.7,
+          68.4,
+          63.2,
+          68.4,
+          78.9,
+          84.2,
+          78.9,
+          73.7
+        ]
+      },
+      "std_ratio_Exp2_over_Exp1_ddof1": 1.11,
+      "between_consolidation_std_estimate": 2.77,
+      "p_equal_variance_permutation": 0.6889
+    },
+    "epoch1_1stage": {
+      "one_memory_10_samples_Exp1": {
+        "n": 10,
+        "mean": 83.684,
+        "std_ddof0": 4.965,
+        "std_ddof1": 5.234,
+        "min": 73.7,
+        "max": 89.5,
+        "values": [
+          89.5,
+          89.5,
+          78.9,
+          78.9,
+          84.2,
+          84.2,
+          84.2,
+          89.5,
+          84.2,
+          73.7
+        ]
+      },
+      "ten_consolidations_1_sample_Exp2": {
+        "n": 10,
+        "mean": 81.053,
+        "std_ddof0": 8.552,
+        "std_ddof1": 9.014,
+        "min": 68.4,
+        "max": 94.7,
+        "values": [
+          89.5,
+          68.4,
+          78.9,
+          73.7,
+          89.5,
+          78.9,
+          73.7,
+          89.5,
+          94.7,
+          73.7
+        ]
+      },
+      "std_ratio_Exp2_over_Exp1_ddof1": 1.72,
+      "between_consolidation_std_estimate": 7.34,
+      "p_equal_variance_permutation": 0.0394
+    }
+  }
+}

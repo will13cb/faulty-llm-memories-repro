@@ -1,0 +1,17 @@
+[project]
+name = "repro-2605-12978-arc-stream"
+version = "1.0.0"
+description = "Reproduction of arXiv 2605.12978 Table 2 (ARC-AGI Stream, GPT-5.4) on the authors' pinned harness"
+requires-python = ">=3.10"
+dependencies = [
+    # authors' harness (Memory-Collapse-Eval @ adf347f)
+    "requests==2.32.3",
+    "PyYAML==6.0.2",
+    # figures
+    "matplotlib",
+    # Hub uploads (packaging only; not needed for run_all.py)
+    "huggingface_hub",
+]
+
+[tool.uv]
+package = false

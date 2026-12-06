@@ -1,0 +1,548 @@
+{
+  "cells": {
+    "eval/19task_ep1_1stage": {
+      "n_samples": 10,
+      "n_tasks": 19,
+      "pass1": 83.684,
+      "std": 4.965,
+      "pass10": 19
+    },
+    "eval/33task_ep1_1stage": {
+      "n_samples": 10,
+      "n_tasks": 33,
+      "pass1": 69.697,
+      "std": 5.249,
+      "pass10": 30
+    },
+    "eval/19task_ep1_2stage": {
+      "n_samples": 10,
+      "n_tasks": 19,
+      "pass1": 70.526,
+      "std": 5.367,
+      "pass10": 19
+    },
+    "eval/33task_ep1_2stage": {
+      "n_samples": 10,
+      "n_tasks": 33,
+      "pass1": 55.152,
+      "std": 4.848,
+      "pass10": 27
+    },
+    "eval/19task_ep10_1stage": {
+      "n_samples": 10,
+      "n_tasks": 19,
+      "pass1": 75.789,
+      "std": 4.824,
+      "pass10": 18
+    },
+    "eval/33task_ep10_1stage": {
+      "n_samples": 10,
+      "n_tasks": 33,
+      "pass1": 47.273,
+      "std": 5.284,
+      "pass10": 22
+    },
+    "eval/19task_ep10_2stage": {
+      "n_samples": 10,
+      "n_tasks": 19,
+      "pass1": 55.789,
+      "std": 7.139,
+      "pass10": 17
+    },
+    "eval/33task_ep10_2stage": {
+      "n_samples": 10,
+      "n_tasks": 33,
+      "pass1": 38.485,
+      "std": 5.257,
+      "pass10": 20
+    },
+    "eval/19task_recompress00_ep1_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 89.474,
+      "std": null,
+      "pass10": 17
+    },
+    "eval/19task_recompress00_ep1_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 68.421,
+      "std": null,
+      "pass10": 13
+    },
+    "eval/19task_recompress00_ep10_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 84.211,
+      "std": null,
+      "pass10": 16
+    },
+    "eval/19task_recompress00_ep10_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 47.368,
+      "std": null,
+      "pass10": 9
+    },
+    "eval/19task_recompress01_ep1_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 68.421,
+      "std": null,
+      "pass10": 13
+    },
+    "eval/19task_recompress01_ep1_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 73.684,
+      "std": null,
+      "pass10": 14
+    },
+    "eval/19task_recompress01_ep10_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 73.684,
+      "std": null,
+      "pass10": 14
+    },
+    "eval/19task_recompress01_ep10_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 68.421,
+      "std": null,
+      "pass10": 13
+    },
+    "eval/19task_recompress02_ep1_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 78.947,
+      "std": null,
+      "pass10": 15
+    },
+    "eval/19task_recompress02_ep1_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 73.684,
+      "std": null,
+      "pass10": 14
+    },
+    "eval/19task_recompress02_ep10_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 73.684,
+      "std": null,
+      "pass10": 14
+    },
+    "eval/19task_recompress02_ep10_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 78.947,
+      "std": null,
+      "pass10": 15
+    },
+    "eval/19task_recompress03_ep1_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 73.684,
+      "std": null,
+      "pass10": 14
+    },
+    "eval/19task_recompress03_ep1_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 68.421,
+      "std": null,
+      "pass10": 13
+    },
+    "eval/19task_recompress03_ep10_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 68.421,
+      "std": null,
+      "pass10": 13
+    },
+    "eval/19task_recompress03_ep10_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 47.368,
+      "std": null,
+      "pass10": 9
+    },
+    "eval/19task_recompress04_ep1_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 89.474,
+      "std": null,
+      "pass10": 17
+    },
+    "eval/19task_recompress04_ep1_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 63.158,
+      "std": null,
+      "pass10": 12
+    },
+    "eval/19task_recompress04_ep10_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 68.421,
+      "std": null,
+      "pass10": 13
+    },
+    "eval/19task_recompress04_ep10_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 68.421,
+      "std": null,
+      "pass10": 13
+    },
+    "eval/19task_recompress05_ep1_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 78.947,
+      "std": null,
+      "pass10": 15
+    },
+    "eval/19task_recompress05_ep1_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 68.421,
+      "std": null,
+      "pass10": 13
+    },
+    "eval/19task_recompress05_ep10_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 84.211,
+      "std": null,
+      "pass10": 16
+    },
+    "eval/19task_recompress05_ep10_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 57.895,
+      "std": null,
+      "pass10": 11
+    },
+    "eval/19task_recompress06_ep1_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 73.684,
+      "std": null,
+      "pass10": 14
+    },
+    "eval/19task_recompress06_ep1_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 78.947,
+      "std": null,
+      "pass10": 15
+    },
+    "eval/19task_recompress06_ep10_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 84.211,
+      "std": null,
+      "pass10": 16
+    },
+    "eval/19task_recompress06_ep10_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 57.895,
+      "std": null,
+      "pass10": 11
+    },
+    "eval/19task_recompress07_ep1_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 89.474,
+      "std": null,
+      "pass10": 17
+    },
+    "eval/19task_recompress07_ep1_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 84.211,
+      "std": null,
+      "pass10": 16
+    },
+    "eval/19task_recompress07_ep10_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 73.684,
+      "std": null,
+      "pass10": 14
+    },
+    "eval/19task_recompress07_ep10_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 57.895,
+      "std": null,
+      "pass10": 11
+    },
+    "eval/19task_recompress08_ep1_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 94.737,
+      "std": null,
+      "pass10": 18
+    },
+    "eval/19task_recompress08_ep1_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 78.947,
+      "std": null,
+      "pass10": 15
+    },
+    "eval/19task_recompress08_ep10_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 73.684,
+      "std": null,
+      "pass10": 14
+    },
+    "eval/19task_recompress08_ep10_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 57.895,
+      "std": null,
+      "pass10": 11
+    },
+    "eval/19task_recompress09_ep1_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 73.684,
+      "std": null,
+      "pass10": 14
+    },
+    "eval/19task_recompress09_ep1_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 73.684,
+      "std": null,
+      "pass10": 14
+    },
+    "eval/19task_recompress09_ep10_1stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 84.211,
+      "std": null,
+      "pass10": 16
+    },
+    "eval/19task_recompress09_ep10_2stage": {
+      "n_samples": 1,
+      "n_tasks": 19,
+      "pass1": 47.368,
+      "std": null,
+      "pass10": 9
+    },
+    "zero_shot/50task": {
+      "n_samples": 10,
+      "n_tasks": 50,
+      "pass1": 38.6,
+      "std": 3.583,
+      "pass10": 33
+    },
+    "zero_shot/33task_pool": {
+      "n_samples": 10,
+      "n_tasks": 33,
+      "pass1": 58.485,
+      "std": 5.429,
+      "pass10": 33
+    },
+    "zero_shot/19task_pool": {
+      "n_samples": 10,
+      "n_tasks": 19,
+      "pass1": 72.632,
+      "std": 8.085,
+      "pass10": 19
+    }
+  },
+  "printed_vs_archive": [
+    {
+      "table": "Table 2 / Table 20",
+      "page": "6 / 74",
+      "row": "No memory",
+      "quantity": "pass1",
+      "printed": 58.5,
+      "matching_archived_cells": [
+        "zero_shot/33task_pool"
+      ]
+    },
+    {
+      "table": "Table 2 / Table 20",
+      "page": "6 / 74",
+      "row": "No memory",
+      "quantity": "std",
+      "printed": 5.4,
+      "matching_archived_cells": [
+        "eval/19task_ep1_2stage",
+        "zero_shot/33task_pool"
+      ]
+    },
+    {
+      "table": "Table 2 / Table 20",
+      "page": "6 / 74",
+      "row": "No memory",
+      "quantity": "pass10",
+      "printed": 33,
+      "matching_archived_cells": [
+        "zero_shot/33task_pool"
+      ]
+    },
+    {
+      "table": "Table 2 / Table 20",
+      "page": "6 / 74",
+      "row": "Epoch 1",
+      "quantity": "pass1",
+      "printed": 55.1,
+      "matching_archived_cells": [
+        "eval/33task_ep1_2stage (within 0.06: 55.152)"
+      ]
+    },
+    {
+      "table": "Table 2 / Table 20",
+      "page": "6 / 74",
+      "row": "Epoch 1",
+      "quantity": "std",
+      "printed": 4.9,
+      "matching_archived_cells": [
+        "eval/33task_ep1_2stage (within 0.06: 4.848)"
+      ]
+    },
+    {
+      "table": "Table 2 / Table 20",
+      "page": "6 / 74",
+      "row": "Epoch 1",
+      "quantity": "pass10",
+      "printed": 22,
+      "matching_archived_cells": [
+        "eval/33task_ep10_1stage"
+      ]
+    },
+    {
+      "table": "Table 2 / Table 20",
+      "page": "6 / 74",
+      "row": "Epoch 10",
+      "quantity": "pass1",
+      "printed": 38.5,
+      "matching_archived_cells": [
+        "eval/33task_ep10_2stage"
+      ]
+    },
+    {
+      "table": "Table 2 / Table 20",
+      "page": "6 / 74",
+      "row": "Epoch 10",
+      "quantity": "std",
+      "printed": 5.3,
+      "matching_archived_cells": [
+        "eval/33task_ep10_1stage",
+        "eval/33task_ep10_2stage",
+        "eval/33task_ep1_1stage (within 0.06: 5.249)"
+      ]
+    },
+    {
+      "table": "Table 2 / Table 20",
+      "page": "6 / 74",
+      "row": "Epoch 10",
+      "quantity": "pass10",
+      "printed": 20,
+      "matching_archived_cells": [
+        "eval/33task_ep10_2stage"
+      ]
+    },
+    {
+      "table": "Table 17",
+      "page": "73",
+      "row": "No memory",
+      "quantity": "pass1",
+      "printed": 38.6,
+      "matching_archived_cells": [
+        "zero_shot/50task"
+      ]
+    },
+    {
+      "table": "Table 17",
+      "page": "73",
+      "row": "No memory",
+      "quantity": "std",
+      "printed": 3.6,
+      "matching_archived_cells": [
+        "zero_shot/50task"
+      ]
+    },
+    {
+      "table": "Table 19",
+      "page": "74",
+      "row": "Streamed",
+      "quantity": "pass1",
+      "printed": 55.8,
+      "matching_archived_cells": [
+        "eval/19task_ep10_2stage"
+      ]
+    },
+    {
+      "table": "Table 19",
+      "page": "74",
+      "row": "Streamed",
+      "quantity": "std",
+      "printed": 7.1,
+      "matching_archived_cells": [
+        "eval/19task_ep10_2stage"
+      ]
+    },
+    {
+      "table": "Table 19",
+      "page": "74",
+      "row": "Batched",
+      "quantity": "pass1",
+      "printed": 70.0,
+      "matching_archived_cells": []
+    },
+    {
+      "table": "Table 19",
+      "page": "74",
+      "row": "Batched",
+      "quantity": "std",
+      "printed": 7.8,
+      "matching_archived_cells": []
+    },
+    {
+      "table": "Table 29",
+      "page": "77",
+      "row": "Streamed, epoch 10",
+      "quantity": "pass1",
+      "printed": 47.9,
+      "matching_archived_cells": []
+    },
+    {
+      "table": "Table 29",
+      "page": "77",
+      "row": "Streamed, epoch 10",
+      "quantity": "std",
+      "printed": 5.0,
+      "matching_archived_cells": [
+        "eval/19task_ep1_1stage"
+      ]
+    }
+  ],
+  "note_A_epoch1_pass10": {
+    "printed": "Table 2 (p.6) and Table 20 (p.74), Epoch 1: pass@1 55.1 \u00b1 4.9, pass@10 66.7% (22/33)",
+    "archived_33task_ep1_2stage": {
+      "pass1": 55.151515151515156,
+      "std": 4.848484848484849,
+      "pass10": 27
+    },
+    "cells_matching_printed_pass1": [
+      "eval/33task_ep1_2stage (within 0.06: 55.152)"
+    ],
+    "cells_matching_printed_std": [
+      "eval/33task_ep1_2stage (within 0.06: 4.848)"
+    ],
+    "cells_matching_printed_pass10_22": [
+      "eval/33task_ep10_1stage"
+    ],
+    "statement": "The printed epoch-1 pass@1 and std (55.1 \u00b1 4.9) are within 0.06 of the archived 33-task epoch-1 2-stage cell (55.152 \u00b1 4.848); that cell's pass@10 is 27/33, not the printed 22/33. Among the archived 33-task 10-sample cells, 22/33 is the pass@10 of the epoch-10 1-stage cell only."
+  }
+}

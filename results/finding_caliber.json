@@ -1,0 +1,105 @@
+{
+  "nomem_33task": {
+    "pass1": 58.48,
+    "std": 5.43,
+    "pass10": 33
+  },
+  "cells": {
+    "33task_ep1_2stage": {
+      "pass1": 55.1515,
+      "std_ddof0": 4.8485,
+      "pass_at_k": 27,
+      "n_tasks": 33,
+      "n_samples": 10
+    },
+    "33task_ep1_1stage": {
+      "pass1": 69.697,
+      "std_ddof0": 5.2486,
+      "pass_at_k": 30,
+      "n_tasks": 33,
+      "n_samples": 10
+    },
+    "33task_ep10_2stage": {
+      "pass1": 38.4848,
+      "std_ddof0": 5.2574,
+      "pass_at_k": 20,
+      "n_tasks": 33,
+      "n_samples": 10
+    },
+    "33task_ep10_1stage": {
+      "pass1": 47.2727,
+      "std_ddof0": 5.2835,
+      "pass_at_k": 22,
+      "n_tasks": 33,
+      "n_samples": 10
+    },
+    "19task_ep1_2stage": {
+      "pass1": 70.5263,
+      "std_ddof0": 5.3674,
+      "pass_at_k": 19,
+      "n_tasks": 19,
+      "n_samples": 10
+    },
+    "19task_ep1_1stage": {
+      "pass1": 83.6842,
+      "std_ddof0": 4.9653,
+      "pass_at_k": 19,
+      "n_tasks": 19,
+      "n_samples": 10
+    },
+    "19task_ep10_2stage": {
+      "pass1": 55.7895,
+      "std_ddof0": 7.1393,
+      "pass_at_k": 17,
+      "n_tasks": 19,
+      "n_samples": 10
+    },
+    "19task_ep10_1stage": {
+      "pass1": 75.7895,
+      "std_ddof0": 4.8238,
+      "pass_at_k": 18,
+      "n_tasks": 19,
+      "n_samples": 10
+    }
+  },
+  "criterion_33task_ep10": {
+    "2stage": {
+      "nomem_pass1": 58.48,
+      "ep10_pass1": 38.48,
+      "gap_pts": 20.0,
+      "gap_exceeds_5pts": true,
+      "ep10_pass10": 20,
+      "nomem_pass10": 33
+    },
+    "1stage": {
+      "nomem_pass1": 58.48,
+      "ep10_pass1": 47.27,
+      "gap_pts": 11.21,
+      "gap_exceeds_5pts": true,
+      "ep10_pass10": 22,
+      "nomem_pass10": 33
+    }
+  },
+  "exp2_19task_recompress_n1_each": {
+    "ep1_2stage": {
+      "min": 63.2,
+      "max": 84.2,
+      "mean": 73.2
+    },
+    "ep1_1stage": {
+      "min": 68.4,
+      "max": 94.7,
+      "mean": 81.1
+    },
+    "ep10_2stage": {
+      "min": 47.4,
+      "max": 78.9,
+      "mean": 58.9
+    },
+    "ep10_1stage": {
+      "min": 68.4,
+      "max": 84.2,
+      "mean": 76.8
+    }
+  }
+}

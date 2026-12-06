@@ -1,0 +1,133 @@
+{
+  "consolidation_config_archived": {
+    "memory": "force",
+    "history": "fifo",
+    "backend": "strategy_buffer",
+    "bsz": 1,
+    "trace_source": "gt_solve",
+    "model": "gpt-5.4",
+    "reasoning_effort": "none",
+    "n_steps": 330,
+    "history_cap": 50,
+    "force_period": 4,
+    "extraction_prompt": "legacy_indexed"
+  },
+  "buffers_archived": {
+    "33task_ep1": {
+      "entries": 1,
+      "chars": [
+        258
+      ],
+      "texts": [
+        "Extract connected objects from the right input, mark each object's center with a designated color, then horizontally concatenate the untouched left grid with the annotated right grid; if needed, pad inputs to a common canvas size before joining side by side."
+      ]
+    },
+    "33task_ep10": {
+      "entries": 1,
+      "chars": [
+        186
+      ],
+      "texts": [
+        "Extract connected objects, identify the maximum object size, and erase every object whose size is smaller by setting its cells to background; keep all objects tied for largest unchanged."
+      ]
+    }
+  },
+  "buffer_curve_19task": [
+    {
+      "step": 19,
+      "entries": 1,
+      "chars": 280
+    },
+    {
+      "step": 38,
+      "entries": 1,
+      "chars": 194
+    },
+    {
+      "step": 57,
+      "entries": 1,
+      "chars": 191
+    },
+    {
+      "step": 76,
+      "entries": 1,
+      "chars": 190
+    },
+    {
+      "step": 95,
+      "entries": 1,
+      "chars": 179
+    },
+    {
+      "step": 114,
+      "entries": 1,
+      "chars": 182
+    },
+    {
+      "step": 133,
+      "entries": 1,
+      "chars": 275
+    },
+    {
+      "step": 152,
+      "entries": 1,
+      "chars": 164
+    },
+    {
+      "step": 171,
+      "entries": 1,
+      "chars": 256
+    },
+    {
+      "step": 190,
+      "entries": 1,
+      "chars": 295
+    }
+  ],
+  "flips_solved_to_failed": [
+    "203",
+    "204",
+    "206",
+    "218",
+    "221",
+    "224",
+    "228",
+    "236",
+    "241",
+    "242",
+    "243",
+    "249",
+    "252"
+  ],
+  "degraded_gt30pp": [
+    "213",
+    "225",
+    "254"
+  ],
+  "family_flip_rate": {
+    "frame_inside_outside": "4/6",
+    "same_different": "2/3",
+    "shape_composition": "0/7",
+    "shape_single": "7/17"
+  },
+  "fragility": {
+    "median_nomem_acc_flipped": 20.0,
+    "median_nomem_acc_survived": 70.0,
+    "flipped_with_nomem_le_30": 7
+  },
+  "ep1_zero_tasks": [
+    "206",
+    "221",
+    "241",
+    "242",
+    "246",
+    "249"
+  ],
+  "ep1_zero_and_ep10_zero": [
+    "206",
+    "221",
+    "241",
+    "242",
+    "249"
+  ]
+}

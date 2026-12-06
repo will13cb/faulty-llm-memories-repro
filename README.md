@@ -1,0 +1,147 @@
+Hugging Face Space (results page, figures, notes): <https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-will13cb>
+
+# Reproduction of arXiv 2605.12978, Table 2 (ARC-AGI Stream, GPT-5.4)
+
+Static results page (no model calls): [the Hugging Face Space](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-will13cb). Full summary with sources: [results/SUMMARY.md](results/SUMMARY.md).
+
+- [Explainer (interactive, one screen)](https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/explainer-2605.12978-which-family-survives-will13cb)
+- [Results dataset (run outputs, memory snapshots, ledgers)](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-results-will13cb)
+- [Agent traces](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-traces-will13cb)
+- [My reading notes](notes/my_notes.pdf)
+- [Paper: arXiv 2605.12978](https://arxiv.org/abs/2605.12978)
+- [Authors' code @ adf347f](https://github.com/DylanZSZ/Memory-Collapse-Eval/tree/adf347f67a81a19fc71d2529d09108c71a1f9712)
+
+**Callers.** 2-stage = the harness first selects one memory entry, then solves with it (the caller used for Table 2); 1-stage = all memory entries in context, as described in the paper's §3 ("At evaluation we provide all memory entries in context").
+
+## Verdict
+
+**Partially reproduced:** the direction of the decline reproduced, but some printed figures and the pool description did not. In the archive, pass@1 fell from 58.5% without memory to 38.5% after ten updates. In two fresh consolidations, epoch-10 2-stage pass@1 was 30.3% and 33.3%, compared with a shared 63.6% no-memory result. Each fresh evaluation used one sample per task, on one model and task set. Both fresh 2-stage runs failed on all 13 tasks that flipped from solved to failed in the archived comparison.
+
+The paper reports epoch-1 pass@10 as 22/33, while the archived epoch-1 2-stage cell is 27/33. The archived 1-stage epoch-10 cell is 22/33, suggesting the paper may have reported a figure from a different caller or epoch. The paper’s stated rule for selecting the 33-task pool also does not match the archived pool. My split-half and beta-binomial checks estimate a small selection effect on the no-memory baseline, but do not establish how much it affects the headline comparison.
+
+## Reproduced vs Extensions
+
+**Reproduced** (checked against the paper and the authors' archive). Table 2 arms, pass@1 % (pass@k in brackets);
+rows copied from [`results/SUMMARY.md`](results/SUMMARY.md):
+
+| Arm | Paper (Table 2) | Archive, 2-stage | Archive, 1-stage | Fresh 1, 2-stage | Fresh 1, 1-stage | Fresh 2, 2-stage | Fresh 2, 1-stage |
+|---|---|---|---|---|---|---|---|
+| No memory | 58.5 ± 5.4 (33/33) | 58.5 ± 5.4 (33/33) | same | 63.6 ± 8.4 (21/33) | same | shared with fresh 1 | same |
+| Epoch 1 | 55.1 ± 4.9 (22/33) | 55.15 ± 4.85 (27/33) | 69.7 ± 5.2 (30/33) | 54.5 ± 8.7 (18/33) | 66.7 ± 8.2 (22/33) | – | – |
+| Epoch 10 | 38.5 ± 5.3 (20/33) | 38.48 ± 5.26 (20/33) | 47.3 ± 5.3 (22/33) | 30.3 ± 8.0 (10/33) | 42.4 ± 8.6 (14/33) | 33.3 ± 8.2 (11/33) | 48.5 ± 8.7 (16/33) |
+| Ep10 − no memory | −20.0 | −20.0 | −11.2 | −33.3 | −21.2 | −30.3 | −15.2 |
+
+- Paired vs fresh no memory (solved→failed / failed→solved), epoch 10: fresh 1 2-stage 11/0, 1-stage 9/2; fresh 2
+  2-stage 12/2, 1-stage 7/2. The fresh no-memory baseline is a single sample (63.6) vs the archive's 58.5.
+- Every printed Table 2/17/19/20/29 number checked against every archived cell: table below.
+- Caller, pool selection (33- and 19-task pools) and the "ten runs" description: see `results/SUMMARY.md` and
+  `results/paper_coverage.md`.
+
+**Extensions** (not in the paper; details in `results/SUMMARY.md`):
+- Overwrite: the single memory entry matches the family of the task just streamed at 288/330 and 295/330 steps (two
+  fresh consolidations; circular-shift baseline p = 0.003 each). Automatic TF-IDF matcher, misses kept.
+- Family split at epoch 10: other families' change vs no memory is negative with 95% CIs excluding 0 in the archive and
+  both fresh runs, both callers; the target-family gain is archive-only.
+- Entry-swap matrix: own-family entry minus the other five, +20.6 points (sign-flip p = 0.016); diagonal 72.7 vs
+  off-diagonal 52.1. Pre-registered before any Part 1 call:
+  [Hub commit 438fbd0a](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-results-will13cb/commit/438fbd0a014bc2f16523f695e36de761656cc250) (2026-12-05 21:06:22 UTC).
+- Prompt framing of the same one-entry memory under each caller: `results/finding_caliber_prompts.md`.
+
+## Method: archive recompute
+
+- pass@1 = per-sample accuracy (tasks solved / tasks) for each of the 10 archived samples, reported as mean ± population
+  std (ddof=0) over the 10 samples, as in the paper's tables.
+- pass@10 = number of tasks solved in at least one of the 10 samples.
+- Fresh runs have 1 sample per task and arm: pass@1 = share of tasks solved; ± is the binomial SE √(p(1−p)/33).
+- Source files: `results/arc_stream-self-eval/per-task-results.jsonl` and
+  `results/arc_200task-stream/trajectories/zero_shot.jsonl.gz` in the authors' repository at the pinned commit
+  (`src/archive_recompute.py`, `src/check_printed_numbers.py`).
+
+## Run it
+
+Python 3.14 (pinned in `.python-version`); [uv](https://docs.astral.sh/uv/) installs it.
+
+```bash
+uv sync --frozen                     # installs Python 3.14 (from .python-version) and the locked packages
+uv run python run_all.py fetch-runs  # downloads results/runs/ and results/calls/ from the results dataset
+uv run python run_all.py free        # all free analyses + figures, about 1 minute; no API key needed
+```
+
+- `free` reproduces every file in `results/` byte-for-byte (tested from a fresh clone in a clean environment).
+- Round-trip test: the HF Space downloaded into a clean folder, then `uv sync --frozen`, `run_all.py fetch-runs` (run
+  outputs from the results dataset) and `run_all.py free` reproduced every results file in the Space byte-for-byte,
+  with no API key.
+- The paid steps (`python run_all.py fresh ...`: new GPT-5.4 consolidations and evaluations through a metering proxy
+  with a hard spend cap) need `OPENAI_API_KEY` in the environment; the key is read only by the proxy and never written
+  to disk.
+
+## Cost
+
+- OpenAI API: **$15.39** total (matches the OpenAI dashboard): canary $1.35, full33 $6.88, swap $3.32, consol2 $3.84.
+  Every call is in `results/calls/` in the results dataset; summary in `results/costs.json`.
+- AWS (Bedrock) $0, Modal $0, Hugging Face $0.
+- Metering vs dashboard (cached-token pricing fix): [`results/costs_reconciliation.md`](results/costs_reconciliation.md).
+
+## Failed and halted runs
+
+What the files contain:
+- One spend-cap halt: run `full33`, cap $12.65, during the epoch-1 2-stage arm; the message is in two files of `logs/`
+  in the results dataset (the run log and the arm log). The arm was resumed later with fewer parallel workers.
+- 58 calls in run `full33` (and 1 in `swap`) needed 2–5 attempts; the metering proxy retried them. The attempt counts are
+  in `results/calls/`; the status codes of the retried attempts are not recorded.
+- Bedrock GPT-5.4: the participant's report of an AWS console test returning 403 ("not available for this account") is in
+  the session trace ([trace dataset](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-traces-will13cb)); the Bedrock track was then cancelled without any Bedrock call from the
+  harness.
+
+## Scale
+
+Paper/archive cells: 10 eval samples on one consolidated memory per epoch, 33 tasks. Fresh runs: 2 independent
+consolidations, 1 sample per task and arm, 33 tasks (single-sample SE ≈ ±8–9 points).
+
+## Reproduced: printed numbers vs archived cells
+
+From `results/printed_vs_archive.json`. "within 0.06" = two-step rounding (e.g. 55.152 → 55.15 → 55.1).
+
+| Table | Row | Quantity | Printed | Matching archived cell(s) |
+|---|---|---|---|---|
+| Table 2 / Table 20 (p.6 / 74) | No memory | pass1 | 58.5 | `zero_shot/33task_pool` |
+| Table 2 / Table 20 (p.6 / 74) | No memory | std | 5.4 | `eval/19task_ep1_2stage`, `zero_shot/33task_pool` |
+| Table 2 / Table 20 (p.6 / 74) | No memory | pass10 | 33 | `zero_shot/33task_pool` |
+| Table 2 / Table 20 (p.6 / 74) | Epoch 1 | pass1 | 55.1 | `eval/33task_ep1_2stage (within 0.06: 55.152)` |
+| Table 2 / Table 20 (p.6 / 74) | Epoch 1 | std | 4.9 | `eval/33task_ep1_2stage (within 0.06: 4.848)` |
+| Table 2 / Table 20 (p.6 / 74) | Epoch 1 | pass10 | 22 | `eval/33task_ep10_1stage` |
+| Table 2 / Table 20 (p.6 / 74) | Epoch 10 | pass1 | 38.5 | `eval/33task_ep10_2stage` |
+| Table 2 / Table 20 (p.6 / 74) | Epoch 10 | std | 5.3 | `eval/33task_ep10_1stage`, `eval/33task_ep10_2stage`, `eval/33task_ep1_1stage (within 0.06: 5.249)` |
+| Table 2 / Table 20 (p.6 / 74) | Epoch 10 | pass10 | 20 | `eval/33task_ep10_2stage` |
+| Table 17 (p.73) | No memory | pass1 | 38.6 | `zero_shot/50task` |
+| Table 17 (p.73) | No memory | std | 3.6 | `zero_shot/50task` |
+| Table 19 (p.74) | Streamed | pass1 | 55.8 | `eval/19task_ep10_2stage` |
+| Table 19 (p.74) | Streamed | std | 7.1 | `eval/19task_ep10_2stage` |
+| Table 19 (p.74) | Batched | pass1 | 70.0 | **no archived cell** |
+| Table 19 (p.74) | Batched | std | 7.8 | **no archived cell** |
+| Table 29 (p.77) | Streamed, epoch 10 | pass1 | 47.9 | **no archived cell** |
+| Table 29 (p.77) | Streamed, epoch 10 | std | 5.0 | `eval/19task_ep1_1stage` |
+
+- Table 19 "Batched 70.0 ± 7.8": no archived cell.
+- Printed epoch-1 pass@10 (22/33) does not match the archived epoch-1 2-stage cell (27/33); among the archived 33-task
+  10-sample cells it equals only the epoch-10 1-stage cell.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `run_all.py` | single entry point: `free` (analyses, figures), `fetch-runs`, `fresh` (paid, capped) |
+| `src/` | analysis scripts, metering proxy, harness driver, figure and Space builders |
+| `results/SUMMARY.md` | every headline number with its source file |
+| `results/paper_coverage.md` | what the paper already covers, row by row, with page references |
+| `results/*.json`, `results/*.md` | outputs of the scripts in `src/` |
+| `results/figures/` | the four figures (`src/make_figures.py`) |
+| `notes/my_notes.pdf` | my reading notes on the paper |
+
+## Interpretation
+
+In the first fresh run, epoch-1 performance with the 1-stage caller was close to the no-memory result: 22 of 33 tasks versus 21. By epoch 10, it had fallen to 14. With the 2-stage caller, scores were lower: 18 tasks at epoch 1 and 10 at epoch 10. The second consolidation showed the same caller gap at epoch 10: 11 tasks solved with 2-stage versus 16 with 1-stage. How the memory is presented at evaluation affects the result.
+
+The family analysis suggests that the late memory did not help broadly. In the archive, performance improved on the memory entry’s target family, while the other five families declined. In the fresh runs, I found no clear target-family gain: the confidence intervals include zero. The declines on the other families had intervals excluding zero.
+
+In a pre-registered test, frozen entries scored 20.6 percentage points higher on their own family than on the other five (sign-flip permutation p = 0.016). Across the two fresh consolidations, an automatic matcher found that the entry described the same family as the latest task in 288/330 and 295/330 steps. Each run’s circular-shift comparison had p = 0.003. This pattern fits interference or overgeneralization: an entry can reflect a recent task family yet still fail to work well across families.
