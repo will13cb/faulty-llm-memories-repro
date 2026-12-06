@@ -107,7 +107,7 @@ Change vs no memory, pass@1 points [95% bootstrap CI]; target = family of the st
 
 - Six frozen single entries (one per family) × 33 tasks, 1-stage, 1 sample. The compose_horizontal and
   detect_largest_objects_select rows reuse the earlier 1-stage evals (epoch-1 and epoch-10 memories); the other four rows
-  were run in Part 1. Same model, harness, settings and tasks.
+  were run for the swap matrix. Same model, harness, settings and tasks.
 - Primary within-task test (own-family entry − mean of other five): **+20.6 points**, sign-flip p = 0.016; sign test
   19/5/9, p = 0.007. Pre-registered criterion: met.
 - Diagonal 72.7 vs off-diagonal 52.1.

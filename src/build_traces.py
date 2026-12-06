@@ -87,6 +87,7 @@ def main() -> None:
     if STAGE.exists():
         shutil.rmtree(STAGE)
     counts: Counter = Counter()
+    dates: list[str] = []                     # session timestamps (UTC) -> first / last date for the README
     out = STAGE / "claude_code"
     out.mkdir(parents=True)
     with open(PROJ / f"{SESSION}.jsonl", encoding="utf-8") as src, \
@@ -95,6 +96,9 @@ def main() -> None:
             if not line.strip():
                 continue
             obj = redact_third_party(json.loads(line), counts)
+            ts = obj.get("timestamp") if isinstance(obj, dict) else None
+            if isinstance(ts, str) and len(ts) >= 10:
+                dates.append(ts[:10])
             dst.write(json.dumps(walk(obj, lits, counts), ensure_ascii=False) + "\n")
             counts["session_lines"] += 1
     tr = PROJ / SESSION / "tool-results"
@@ -113,9 +117,11 @@ def main() -> None:
             "@@IAM@@": counts["<IAM_USER>"], "@@EMAIL@@": counts["<EMAIL>"] + counts["email"],
             "@@PATHS@@": counts["project_path"] + counts["home_path"] + counts["encoded_home"],
             "@@TOKEN@@": counts["token"]}
+    cc = (min(dates), max(dates)) if dates else ("?", "?")
+    fill["@@CC_DATES@@"] = cc[0] if cc[0] == cc[1] else f"{cc[0]} → {cc[1]}"
     readme = (ROOT / "traces" / "README.md").read_text(encoding="utf-8")
     for k, v in fill.items():
-        readme = readme.replace(k, f"{v:,}")
+        readme = readme.replace(k, v if isinstance(v, str) else f"{v:,}")
     (STAGE / "README.md").write_text(readme, encoding="utf-8")
     # validate JSONL
     for l in open(out / f"session_{SESSION}.jsonl", encoding="utf-8"):

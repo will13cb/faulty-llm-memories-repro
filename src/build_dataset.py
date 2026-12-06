@@ -112,14 +112,14 @@ Absolute paths in harness outputs were replaced with relative paths or `<HOME>` 
 | `results/per_task_outcomes_fresh.csv` | 0/1 outcome per task for every fresh arm (columns below) | `src/export_tables.py` |
 | `results/memory_snapshots.jsonl` | every memory snapshot with matcher scores (fields below) | `src/export_tables.py` |
 | `results/part2_consolidations.md` | second fresh consolidation, both callers | written from the files above |
-| `results/prediction_swap_matrix.md`, `swap_matrix_selection.json` | pre-registered prediction and snapshot selection for the swap matrix | written before any Part 1 call; also in `preregistration/` |
+| `results/prediction_swap_matrix.md`, `swap_matrix_selection.json` | pre-registered prediction and snapshot selection for the swap matrix | written before any swap-matrix call; also in `preregistration/` |
 | `results/swap_matrix.json`, `swap_matrix.md` | 6×6 entry-swap matrix, pre-registered within-task test, exploratory section | `src/swap_matrix.py` |
 | `results/figures/*.png` | the four figures | `src/make_figures.py` |
 | `results/runs/gpt54_fresh_check/<run>/` | raw harness outputs: `consol/step_NNN/memory.json` (all 330 snapshots), `eval_*/task_NNN/` (prompts, responses, grades), `run_meta*.json`, `buffer_curve.json`, shims | the authors' harness via `run_all.py fresh` |
 | `results/calls/gpt54_fresh_check/<run>.jsonl` | per-call ledger: time, model, status, tokens (prompt / completion / cached), USD, cumulative USD | `src/meter_proxy.py` |
 | `results/costs.json`, `costs_reconciliation.md` | spend per run and provider; metered vs dashboard reconciliation | `src/aggregate.py` |
 | `logs/` | console output of every run (free and paid, including halted and failed runs), scrubbed (paths replaced; secret scan 0 findings) | `run_all.py` tee |
-| `preregistration/` | prediction and selection, uploaded before the Part 1 calls (Hub commit `438fbd0a`, 2026-12-05 21:06:22 UTC) | – |
+| `preregistration/` | prediction and selection, uploaded before the swap-matrix calls (Hub commit `438fbd0a`, 2026-12-05 21:06:22 UTC) | – |
 | `README.md` (v2.1) files at the root: `RESULTS.md`, `recompute_arc_stream.py`, `check_nomem_baseline.py`, `failure_analysis.py` | earlier versions (archive-only recomputation, HF Jobs); superseded by `results/` | ML Intern, corrected in v2/v2.1 |
 
 Runs: `canary` (fresh consolidation 1 + 2-task canary evals), `full33` (33-task evals on consolidation 1: no memory,

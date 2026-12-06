@@ -1,4 +1,4 @@
-"""Part 1: entry-swap matrix. Does a frozen single entry help the tasks of its own family?
+"""Entry-swap matrix. Does a frozen single entry help the tasks of its own family?
 
 select (free): mechanical snapshot rule on the fresh GPT-5.4 consolidation (canary). For each family without an
   evaluated entry, take the LAST snapshot in epochs 6-10 (steps 166-330) whose memory has exactly one entry and
@@ -116,14 +116,14 @@ def score() -> dict:
 
 
 PREREG = ("Pre-registration: `results/prediction_swap_matrix.md`, local git commit `d479d04`, Hub commit "
-          "`438fbd0a014bc2f16523f695e36de761656cc250` (2026-12-05 21:06:22 UTC), both made before any Part 1 call.")
+          "`438fbd0a014bc2f16523f695e36de761656cc250` (2026-12-05 21:06:22 UTC), both made before any swap-matrix call.")
 
 
 def report() -> None:
     """Write results/swap_matrix.md (scored results + exploratory section) from results/swap_matrix.json."""
     d = json.loads((RESULTS / "swap_matrix.json").read_text())
     t, n, p = d["table_pass1_entry_family_x_task_family"], d["tasks_per_family"], d["primary_within_task"]
-    L = ["# Entry-swap matrix (Part 1): results", "",
+    L = ["# Entry-swap matrix: results", "",
          "Section: extensions (not a reproduction of a paper result). " + PREREG, "",
          "Scale: GPT-5.4 (`gpt-5.4-2026-03-05`), 1-stage, 33 tasks × **1 sample** per entry, entries from **one** fresh "
          "consolidation. Fresh single-sample results; described as consistent / not consistent with the prediction only.", "",
@@ -141,7 +141,7 @@ def report() -> None:
         L.append(f"| {e} | " + " | ".join(f"**{t[e][f]}**" if e == f else f"{t[e][f]}" for f in FAMILIES) + " |")
     L += ["", f"Diagonal pass@1 {d['diagonal_pass1']} vs off-diagonal {d['off_diagonal_pass1']}.", "",
           "The compose_horizontal and detect_largest_objects_select rows reuse the earlier 1-stage evals (epoch-1 and "
-          "epoch-10 memories); the other four rows were evaluated in Part 1. Same model, harness, settings and tasks. "
+          "epoch-10 memories); the other four rows were evaluated for the swap matrix. Same model, harness, settings and tasks. "
           "Per-task differences: `results/swap_matrix.json`.", "", LINK, ""]
     (RESULTS / "swap_matrix.md").write_text("\n".join(L))
     exploratory()

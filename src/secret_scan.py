@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT = ["run_all.py", "requirements.txt", "src", "tests", "results", "logs", "traces", "space", "README.md"]
-SKIP_DIRS = {".venv", "external", "__pycache__", ".git"}
+SKIP_DIRS = {".venv", "external", "__pycache__", ".git", ".cache"}
 PATTERNS = {
     "hf_token": r"\bhf_[A-Za-z0-9]{20,}",
     "openai_key": r"\bsk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-]{20,}",
@@ -53,14 +53,20 @@ def redact(s: str) -> str:
     return s[:6] + "…" + s[-3:] if len(s) > 12 else s[:3] + "…"
 
 
+def shown(f: Path) -> str:
+    return str(f.relative_to(ROOT)) if f.is_relative_to(ROOT) else str(f)
+
+
 def iter_files(paths):
     for p in paths:
-        p = ROOT / p
+        p = Path(p) if Path(p).is_absolute() else (Path.cwd() / p if (Path.cwd() / p).exists() else ROOT / p)
+        if not p.exists():
+            raise SystemExit(f"secret_scan: path does not exist: {p}")      # never report 0 for a missing path
         if p.is_file():
             yield p
         elif p.is_dir():
             for f in p.rglob("*"):
-                if f.is_file() and not (SKIP_DIRS & set(f.relative_to(ROOT).parts)):
+                if f.is_file() and not (SKIP_DIRS & set(f.relative_to(p).parts)):
                     yield f
 
 
@@ -104,10 +110,10 @@ def main(argv: list[str]) -> int:
                 for m in rx.finditer(line):
                     if name == "email" and m.group(0).lower() in EMAIL_ALLOW:
                         continue
-                    hits.append((str(f.relative_to(ROOT)), i, name, redact(m.group(0))))
+                    hits.append((shown(f), i, name, redact(m.group(0))))
             for name, val in literals.items():
                 if val in line:
-                    hits.append((str(f.relative_to(ROOT)), i, f"LITERAL:{name}", redact(val)))
+                    hits.append((shown(f), i, f"LITERAL:{name}", redact(val)))
     for h in hits:
         print(f"{h[0]}:{h[1]}  [{h[2]}]  {h[3]}")
     print(f"\n{len(hits)} finding(s); env values checked: {sorted(literals) or 'none set'}")

@@ -167,7 +167,7 @@ rows copied from [`results/SUMMARY.md`](results/SUMMARY.md):
 - Family split at epoch 10: other families' change vs no memory is negative with 95% CIs excluding 0 in the archive and
   both fresh runs, both callers; the target-family gain is archive-only.
 - Entry-swap matrix: own-family entry minus the other five, +20.6 points (sign-flip p = 0.016); diagonal 72.7 vs
-  off-diagonal 52.1. Pre-registered before any Part 1 call:
+  off-diagonal 52.1. Pre-registered before any swap-matrix call:
   [Hub commit 438fbd0a]({prereg}) (2026-12-05 21:06:22 UTC).
 - Prompt framing of the same one-entry memory under each caller: `results/finding_caliber_prompts.md`.
 

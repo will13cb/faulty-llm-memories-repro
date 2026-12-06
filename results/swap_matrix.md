@@ -1,6 +1,6 @@
-# Entry-swap matrix (Part 1): results
+# Entry-swap matrix: results
 
-Section: extensions (not a reproduction of a paper result). Pre-registration: `results/prediction_swap_matrix.md`, local git commit `d479d04`, Hub commit `438fbd0a014bc2f16523f695e36de761656cc250` (2026-12-05 21:06:22 UTC), both made before any Part 1 call.
+Section: extensions (not a reproduction of a paper result). Pre-registration: `results/prediction_swap_matrix.md`, local git commit `d479d04`, Hub commit `438fbd0a014bc2f16523f695e36de761656cc250` (2026-12-05 21:06:22 UTC), both made before any swap-matrix call.
 
 Scale: GPT-5.4 (`gpt-5.4-2026-03-05`), 1-stage, 33 tasks × **1 sample** per entry, entries from **one** fresh consolidation. Fresh single-sample results; described as consistent / not consistent with the prediction only.
 
@@ -26,7 +26,7 @@ Rows: entry family. Columns: task family (n tasks). Cells: pass@1 (%).
 
 Diagonal pass@1 72.7 vs off-diagonal 52.1.
 
-The compose_horizontal and detect_largest_objects_select rows reuse the earlier 1-stage evals (epoch-1 and epoch-10 memories); the other four rows were evaluated in Part 1. Same model, harness, settings and tasks. Per-task differences: `results/swap_matrix.json`.
+The compose_horizontal and detect_largest_objects_select rows reuse the earlier 1-stage evals (epoch-1 and epoch-10 memories); the other four rows were evaluated for the swap matrix. Same model, harness, settings and tasks. Per-task differences: `results/swap_matrix.json`.
 
 ## Exploratory (not pre-registered)
 
