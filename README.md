@@ -18,6 +18,10 @@ A reproduction of **[Useful Memories Become Faulty When Continuously Updated by 
 
 *pass@1 on the 33 tasks for each Table 2 arm: the paper's printed value, the authors' archive (10 samples) and the two fresh runs (1 sample each), under both callers.*
 
+## Takeaway
+
+Repeated memory rewriting does make GPT-5.4 worse on ARC-AGI Stream: the decline reproduced in the authors' archive (58.5% → 38.5%) and in two fresh consolidations, under both evaluation callers. But how the memory is shown at test time changes the size of the drop. Table 2 uses a 2-stage caller that §3 does not describe, and with the 1-stage caller §3 describes, the archived drop is 11.2 points instead of 20.0. Several printed details (one pass@10 cell, the task-pool rule, the "ten runs" and the 19-task "100%" slice) do not match the archive. My extensions suggest why the decline happens: the memory collapses to a strategy for the latest task's family (87% and 89% of steps, against about 19% by chance), entries work best on their own family (+20.6 points, pre-registered), and the loss comes mainly from the other five families. With one model, 33 tasks and one sample per fresh evaluation, this is a hypothesis to test, not a demonstrated cause.
+
 ## Findings in plain words
 
 **About the paper**
@@ -44,10 +48,6 @@ The paper asks what happens when an LLM agent keeps a written memory of lessons 
 | **Task family** | ARC puzzles come from known concept types (6 families here), so each memory entry can be matched to the family it describes. |
 | **Caller** | How the memory is shown at test time. **2-stage**: the harness first makes the model pick one memory entry, then solve with it (the caller used for Table 2). **1-stage**: all memory entries are in context, as the paper's §3 describes ("At evaluation we provide all memory entries in context"). |
 | **Archive** | The authors' own saved model outputs, published with their code. |
-
-## Takeaway
-
-Repeated memory rewriting does make GPT-5.4 worse on ARC-AGI Stream: the decline reproduced in the authors' archive (58.5% → 38.5%) and in two fresh consolidations, under both evaluation callers. But how the memory is shown at test time changes the size of the drop. Table 2 uses a 2-stage caller that §3 does not describe, and with the 1-stage caller §3 describes, the archived drop is 11.2 points instead of 20.0. Several printed details (one pass@10 cell, the task-pool rule, the "ten runs" and the 19-task "100%" slice) do not match the archive. My extensions suggest why the decline happens: the memory collapses to a strategy for the latest task's family (87% and 89% of steps, against about 19% by chance), entries work best on their own family (+20.6 points, pre-registered), and the loss comes mainly from the other five families. With one model, 33 tasks and one sample per fresh evaluation, this is a hypothesis to test, not a demonstrated cause.
 
 ## Verdict
 

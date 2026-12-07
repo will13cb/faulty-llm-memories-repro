@@ -18,6 +18,10 @@ A reproduction of **[Useful Memories Become Faulty When Continuously Updated by 
 
 *pass@1 on the 33 tasks for each Table 2 arm: the paper's printed value, the authors' archive (10 samples) and the two fresh runs (1 sample each), under both callers.*
 
+## Takeaway
+
+{{TAKEAWAY}}
+
 {{PLAIN_WORDS}}
 
 ## Background (for readers new to the paper)
@@ -32,10 +36,6 @@ The paper asks what happens when an LLM agent keeps a written memory of lessons 
 | **Task family** | ARC puzzles come from known concept types (6 families here), so each memory entry can be matched to the family it describes. |
 | **Caller** | How the memory is shown at test time. **2-stage**: the harness first makes the model pick one memory entry, then solve with it (the caller used for Table 2). **1-stage**: all memory entries are in context, as the paper's §3 describes ("At evaluation we provide all memory entries in context"). |
 | **Archive** | The authors' own saved model outputs, published with their code. |
-
-## Takeaway
-
-{{TAKEAWAY}}
 
 ## Verdict
 
