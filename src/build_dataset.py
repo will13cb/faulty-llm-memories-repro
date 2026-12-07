@@ -16,6 +16,7 @@ from writing import WRITING, fill_sections
 STAGE, LOGSTAGE = ROOT / "dataset_stage", ROOT / "logs_stage"
 SPACE = "Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-will13cb"
 TRACES = "Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-traces-will13cb"
+EXPLAINER = "Neurips-2026-MLIntern-Repro/explainer-2605.12978-which-family-survives-will13cb"
 P = "<!-- WILL WRITES THIS -->"
 
 CHANGELOG_V2 = """**v2 (2026-12-05)** — corrections to v1 (v1 stays in the commit history):
@@ -56,10 +57,6 @@ configs:
   - split: train
     path: results/per_task_outcomes_fresh.csv
   default: true
-- config_name: memory_snapshots
-  data_files:
-  - split: train
-    path: results/memory_snapshots.jsonl
 ---
 
 # ARC-AGI Stream Table 2 reproduction (arXiv:2605.12978v2): results, run outputs and memory snapshots
@@ -120,7 +117,7 @@ Absolute paths in harness outputs were replaced with relative paths or `<HOME>` 
 | `results/failure_analysis.json` | flipped / degraded tasks, buffer curves (archive) | `src/failure_analysis.py` |
 | `results/fresh_gpt54_fresh_check.json` | pass@1 / pass@k per fresh arm | `src/aggregate.py` |
 | `results/per_task_outcomes_fresh.csv` | 0/1 outcome per task for every fresh arm (columns below) | `src/export_tables.py` |
-| `results/memory_snapshots.jsonl` | every memory snapshot with matcher scores (fields below) | `src/export_tables.py` |
+| `results/memory_snapshots.jsonl` | every memory snapshot with matcher scores (fields below); the 330 snapshots of fresh consolidation 1 can be browsed step by step in the [explainer Space](https://huggingface.co/spaces/{EXPLAINER}) | `src/export_tables.py` |
 | `results/part2_consolidations.md` | second fresh consolidation, both callers | written from the files above |
 | `results/prediction_swap_matrix.md`, `swap_matrix_selection.json` | pre-registered prediction and snapshot selection for the swap matrix | written before any swap-matrix call; also in `preregistration/` |
 | `results/swap_matrix.json`, `swap_matrix.md` | 6×6 entry-swap matrix, pre-registered within-task test, exploratory section | `src/swap_matrix.py` |
