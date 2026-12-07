@@ -45,6 +45,10 @@ The paper asks what happens when an LLM agent keeps a written memory of lessons 
 | **Caller** | How the memory is shown at test time. **2-stage**: the harness first makes the model pick one memory entry, then solve with it (the caller used for Table 2). **1-stage**: all memory entries are in context, as the paper's §3 describes ("At evaluation we provide all memory entries in context"). |
 | **Archive** | The authors' own saved model outputs, published with their code. |
 
+## Takeaway
+
+Repeated memory rewriting does make GPT-5.4 worse on ARC-AGI Stream: the decline reproduced in the authors' archive (58.5% → 38.5%) and in two fresh consolidations, under both evaluation callers. But how the memory is shown at test time changes the size of the drop. Table 2 uses a 2-stage caller that §3 does not describe, and with the 1-stage caller §3 describes, the archived drop is 11.2 points instead of 20.0. Several printed details (one pass@10 cell, the task-pool rule, the "ten runs" and the 19-task "100%" slice) do not match the archive. My extensions suggest why the decline happens: the memory collapses to a strategy for the latest task's family (87% and 89% of steps, against about 19% by chance), entries work best on their own family (+20.6 points, pre-registered), and the loss comes mainly from the other five families. With one model, 33 tasks and one sample per fresh evaluation, this is a hypothesis to test, not a demonstrated cause.
+
 ## Verdict
 
 **Partially reproduced:** the direction of the decline reproduced, but some printed figures and the pool description did not. In the archive, pass@1 fell from 58.5% without memory to 38.5% after ten updates. In two fresh consolidations, epoch-10 2-stage pass@1 was 30.3% and 33.3%, compared with a shared 63.6% no-memory result; the decline also appeared with the 1-stage caller (42.4% and 48.5%). Each fresh evaluation used one sample per task, on one model and task set. Both fresh 2-stage runs failed on all 13 tasks that flipped from solved to failed in the archived comparison.
@@ -123,7 +127,7 @@ uv run python run_all.py free        # all free analyses + figures, about 1 minu
 | `results/*.json`, `results/*.md` | outputs of the scripts in `src/` |
 | `results/figures/` | the four figures (`src/make_figures.py`) |
 | `notes/my_notes.pdf` | my reading notes on the paper |
-| `writing/` | my verdict, interpretation and explainer text (inserted verbatim into the pages) |
+| `writing/` | my takeaway, verdict, interpretation and explainer text (inserted verbatim into the pages) |
 | `tests/` | offline test of the metering proxy |
 
 ## Technical details

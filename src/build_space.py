@@ -22,6 +22,7 @@ from common import ROOT
 from writing import WRITING, fill_sections
 
 SPACE = ROOT / "space"
+PLAIN = ROOT / "src" / "templates" / "findings_plain.md"   # shared with the GitHub README
 DATASET = "Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-results-will13cb"
 TRACES = "Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-traces-will13cb"
 AUTHOR = "https://github.com/DylanZSZ/Memory-Collapse-Eval/tree/adf347f67a81a19fc71d2529d09108c71a1f9712"
@@ -130,6 +131,7 @@ def table2_from_summary() -> str:
 def readme(printed_rows: str) -> str:
     links = "\n".join(f"- [{t}]({u})" for t, u in LINKS)
     table2, prereg, traces = table2_from_summary(), PREREG, f"https://huggingface.co/datasets/{TRACES}"
+    plain = PLAIN.read_text(encoding="utf-8").rstrip("\n")
     return f"""---
 title: Repro 2605.12978 ARC-AGI Stream (will13cb)
 sdk: static
@@ -143,6 +145,8 @@ Static results page (no model calls): `index.html`. Full summary with sources: [
 {links}
 
 **Callers.** 2-stage = the harness first selects one memory entry, then solves with it (the caller used for Table 2); 1-stage = all memory entries in context, as described in the paper's §3 ("At evaluation we provide all memory entries in context").
+
+{plain}
 
 ## Verdict
 
@@ -162,12 +166,13 @@ rows copied from [`results/SUMMARY.md`](results/SUMMARY.md):
   `results/paper_coverage.md`.
 
 **Extensions** (not in the paper; details in `results/SUMMARY.md`):
-- Overwrite: the single memory entry matches the family of the task just streamed at 288/330 and 295/330 steps (two
-  fresh consolidations; circular-shift baseline p = 0.003 each). Automatic TF-IDF matcher, misses kept.
+- Overwrite (summarised above): per-step counts, lags and the circular-shift test in
+  [`results/finding_overwrite.json`](results/finding_overwrite.json) and
+  [`results/finding_overwrite_consol2.json`](results/finding_overwrite_consol2.json). Automatic TF-IDF matcher, misses kept.
 - Family split at epoch 10: other families' change vs no memory is negative with 95% CIs excluding 0 in the archive and
   both fresh runs, both callers; the target-family gain is archive-only.
-- Entry-swap matrix: own-family entry minus the other five, +20.6 points (sign-flip p = 0.016); diagonal 72.7 vs
-  off-diagonal 52.1. Pre-registered before any swap-matrix call:
+- Entry-swap matrix (summarised above): full table, sign test and exploratory section in
+  [`results/swap_matrix.md`](results/swap_matrix.md); pre-registration
   [Hub commit 438fbd0a]({prereg}) (2026-12-05 21:06:22 UTC).
 - Prompt framing of the same one-entry memory under each caller: `results/finding_caliber_prompts.md`.
 
@@ -289,6 +294,7 @@ def main() -> None:
 <h1>Reproduction of arXiv 2605.12978, Table 2</h1>
 <p class="sub">ARC-AGI Stream, GPT-5.4, authors' harness at adf347f. Static page from saved results; no model calls.</p>
 <nav>{nav}</nav>
+{md_to_html(PLAIN.read_text(encoding="utf-8"))}
 {body.replace("<h2>Reproduced</h2>", "<h2>Figures</h2>" + figs + "<h2>Reproduced</h2>", 1)}
 <h2>Run it</h2>
 <p>Python 3.14 (<code>.python-version</code>); uv installs it. <code>free</code> takes about a minute and needs no API key.
