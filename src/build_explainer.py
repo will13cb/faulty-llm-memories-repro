@@ -3,8 +3,11 @@
   Panel 1: slider over the 330 consolidation steps of fresh consolidation 1 (memory_snapshots.jsonl): streamed task and
            family, the memory's entry text, the matcher's family for the entry, and a timeline strip
            (streamed family / entry family / match).
-  Panel 2: entry-swap heat map (swap_matrix.json + swap_matrix_selection.json) with hover: entry text, n tasks, solved.
-  Glossary: task family, memory entry, consolidation step.
+  Panel 2: entry-swap heat map (swap_matrix.json + swap_matrix_selection.json) with hover: entry text, n tasks, solved;
+           under it, each entry's own-family pass@1 vs its task-weighted mean on the other five families, and the
+           overall diagonal vs off-diagonal pass@1 (swap_matrix.json).
+  Above the panels: one line of context, the "Why this concept" text and the glossary (task family, memory entry,
+  consolidation step). Footer: link to the results Space.
 Usage: python src/build_explainer.py   -> explainer/index.html, explainer/README.md
 """
 from __future__ import annotations
@@ -53,7 +56,10 @@ def data() -> dict:
                  "entry": [sel[e]["entry_text"] for e in FAMILIES], "step": [sel[e]["step"] for e in FAMILIES],
                  "diag": sm["diagonal_pass1"], "off": sm["off_diagonal_pass1"],
                  "p": sm["primary_within_task"]["p_sign_flip_permutation_two_sided"],
-                 "d": sm["primary_within_task"]["mean_own_minus_mean_other5_pts"]},
+                 "d": sm["primary_within_task"]["mean_own_minus_mean_other5_pts"],
+                 # own-family pass@1 vs task-weighted mean over the other five families (same weighting as diag/off)
+                 "rows": [[t[e][e], round(sum(t[e][f] * n[f] for f in FAMILIES if f != e)
+                                          / sum(n[f] for f in FAMILIES if f != e), 1)] for e in FAMILIES]},
     }
 
 
@@ -66,10 +72,10 @@ __LIGHTVARS__}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151515;--fg:#efefef;--fg2:#a3a3a3;--line:#353535;--card:#1f1f1f;--ok:#efefef;--bad:#eb6263;--hit:#f5f5f5;--miss:#4a4a4a;--neg:#eb6263;--pos:#338ced;--mid:#383838;
 __DARKVARS__}}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1320px;margin:0 auto;padding:10px 20px 6px;display:flex;flex-direction:column;gap:7px}
+.wrap{max-width:1320px;margin:0 auto;padding:8px 20px 4px;display:flex;flex-direction:column;gap:5px}
 header h1{font-size:20px;margin:0;line-height:1.25}header p{margin:1px 0 0;color:var(--fg2);font-size:13px}header a{color:inherit}
-.stats{color:var(--fg2);font-size:12.5px}.stats b{color:var(--fg);font-size:14px}.stats .sep{margin:0 8px;color:var(--line)}
-.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:14px;min-height:0}
+.stats{color:var(--fg2);font-size:12px}.stats b{color:var(--fg);font-size:12.5px}.stats .sep{margin:0 5px;color:var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;min-height:0}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .panel h2{font-size:15px;margin:0}.lead{margin:0;color:var(--fg2);font-size:13px;line-height:1.4}
 .ctrl{display:flex;align-items:center;gap:10px}.ctrl input[type=range]{flex:1;accent-color:#257de0;height:22px}
@@ -94,16 +100,23 @@ canvas{width:100%;display:block;cursor:pointer;border-radius:4px}
 .cell{border-radius:4px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;height:33px;cursor:default;outline-offset:-2px;font-size:13px}
 .cell.diag{box-shadow:inset 0 0 0 2px #fff,0 0 0 2.5px var(--fg);font-weight:700}
 .tip{position:fixed;pointer-events:none;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;max-width:340px;font-size:12.5px;box-shadow:0 4px 18px rgba(0,0,0,.15);display:none;z-index:9}
-.gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:12.5px;line-height:1.35}.gloss div{border-top:1px solid var(--line);padding-top:4px}.gloss b{display:block}
+.gloss{display:grid;grid-template-columns:1.2fr 1.15fr 1.05fr;gap:12px;font-size:11.5px;line-height:1.3}.gloss div{border-top:1px solid var(--line);padding-top:3px}.gloss b{display:inline;margin-right:5px}
 .small{font-size:11.5px;color:var(--fg2);line-height:1.35}.small a{color:inherit}footer p.small{margin:5px 0 0}
-.why{font-size:13px;line-height:1.45;color:var(--fg)}.why p{display:inline;margin:0}.why.empty{border:1.5px dashed var(--line);border-radius:8px;padding:4px 10px;color:var(--fg2)}
+.ctx{color:var(--fg)!important;font-size:13.5px!important}
+.sum{display:flex;flex-wrap:wrap;gap:1px 10px;font-size:11.5px;line-height:1.35;color:var(--fg2);font-variant-numeric:tabular-nums}.sum b{color:var(--fg)}.sum span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.why{font-size:12.5px;line-height:1.4;color:var(--fg)}.why p{display:inline;margin:0}.why.empty{border:1.5px dashed var(--line);border-radius:8px;padding:4px 10px;color:var(--fg2)}
 @media (max-width:900px){.grid,.gloss{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <header><h1>Which memory survives when an LLM keeps rewriting it?</h1>
+<p class="ctx">The paper finds GPT-5.4 gets worse as its memory is rewritten. This page shows one possible reason: the memory ends up describing mostly the latest task's family.</p>
 <p>An interactive look at one experiment from <a href="https://arxiv.org/abs/2605.12978">arXiv 2605.12978</a> (ARC-AGI Stream, GPT-5.4), re-run for a reproduction.
 <a href="__REPRO__">Full reproduction, numbers and caveats →</a></p></header>
 __WHY__
-<div class="stats"><b id="st1"></b> steps: single entry<span class="sep">|</span><b id="st2"></b> of steps: entry matches the family of the task just streamed (<span id="st3"></span> for a shifted task order)<span class="sep">|</span>frozen entries solve <b id="st4"></b> of tasks in their own family vs <b id="st5"></b> in others</div>
+<div class="gloss">
+<div><b>Task family</b>Each of the 33 tasks belongs to one of 6 families, set by which objects the change applies to (e.g. “the largest objects”). 3–8 tasks per family.</div>
+<div><b>Memory entry</b>The text the model keeps between tasks and reads before solving. In this setup it is one short strategy note at almost every step.</div>
+<div><b>Consolidation step</b>One rewrite of the memory: current memory + one new task with its correct solution → new memory.</div></div>
+<div class="stats"><b id="st1"></b> steps: single entry<span class="sep">|</span><b id="st2"></b> of steps: entry matches the family of the task just streamed vs <span id="st3"></span> expected by chance (shifted task order)<span class="sep">|</span>frozen entries solve <b id="st4"></b> of tasks in their own family vs <b id="st5"></b> in others</div>
 <div class="grid">
 <section class="panel" aria-label="Consolidation steps">
 <h2>1 · Watch the memory being rewritten</h2>
@@ -122,15 +135,12 @@ __WHY__
 <p class="lead">One memory entry per family was taken from the run on the left, frozen, and given to GPT-5.4 (1-stage caller) while it solved all 33 tasks. Outlined cells: an entry used on its own family. Hover a cell.</p>
 <div class="row"><div class="tog" role="group" aria-label="heat map view"><button id="vraw" class="on" aria-pressed="true">raw %</button><button id="vrel" aria-pressed="false">vs. task-family average</button></div><span class="small" id="vlabel"></span></div>
 <div class="hm" id="hm"></div>
+<div class="sum" id="hmsum"></div>
 <div class="small" id="hmcap"></div>
 </section></div>
 <p class="bridge">After the last rewrite (step 330), the memory is the Largest entry, so this row is what the model uses at test time (14/33 tasks, the epoch-10 1-stage score).</p>
 <footer>
-<div class="gloss">
-<div><b>Task family</b>Each of the 33 tasks belongs to one of 6 families, set by which objects the change applies to (e.g. “the largest objects”). 3–8 tasks per family.</div>
-<div><b>Memory entry</b>The text the model keeps between tasks and reads before solving. In this setup it is one short strategy note at almost every step.</div>
-<div><b>Consolidation step</b>One rewrite of the memory: current memory + one new task with its correct solution → new memory.</div></div>
-<p class="small">Data: fresh GPT-5.4 run (<code>gpt-5.4-2026-03-05</code>) on the authors' harness, one consolidation for panel 1 and its frozen entries for panel 2; one sample per task. Match = automatic TF-IDF matcher; “shifted task order” = the same entries compared with a circularly shifted sequence of tasks (mean over 329 shifts). <a href="__REPRO__">Details and all statistics</a> · <a href="__DATASET__">data</a></p>
+<p class="small">Data: fresh GPT-5.4 run (<code>gpt-5.4-2026-03-05</code>) on the authors' harness, one consolidation for panel 1 and its frozen entries for panel 2; one sample per task. Match = automatic TF-IDF matcher; “shifted task order” = the same entries compared with a circularly shifted sequence of tasks (mean over 329 shifts). <a href="__REPRO__">Details and all statistics</a> · <a href="__DATASET__">data</a> · <b><a href="__REPRO__">For where the paper and its archive disagree, see the results page</a></b></p>
 </footer></div>
 <div class="tip" id="tip"></div>
 <script id="data" type="application/json">__DATA__</script>
@@ -192,6 +202,7 @@ function renderHM(){let h='<div></div>'+D.families.map((f,j)=>'<div class="h"><i
 $('vraw').onclick=()=>{MODE='raw';renderHM()}; $('vrel').onclick=()=>{MODE='rel';renderHM()};
 function tipOn(e,el){const i=+el.dataset.i,j=+el.dataset.j; tip.innerHTML='<b>'+nm(i)+' entry</b> (step '+D.swap.step[i]+') on <b>'+nm(j)+'</b> tasks<br>solved '+D.swap.solved[i][j]+' of '+D.swap.n[j]+' ('+D.swap.cells[i][j].toFixed(1)+'%)'+(i==j?' · own family':'')+'<br>vs. task-family average: '+(rel(i,j)>=0?'+':'−')+Math.abs(rel(i,j)).toFixed(1)+' points<hr style="border:0;border-top:1px solid var(--line)"><span class="small">'+D.swap.entry[i]+'</span>';
  tip.style.display='block'; const r=el.getBoundingClientRect(); const x=(e&&e.clientX)||r.right, y=(e&&e.clientY)||r.bottom; tip.style.left=Math.min(innerWidth-360,x+14)+'px'; tip.style.top=Math.min(innerHeight-tip.offsetHeight-8,y+14)+'px'}
+$('hmsum').innerHTML='<span>Own family vs mean of other five (pass@1 %, task-weighted):</span>'+D.families.map((f,i)=>'<span>'+nm(i)+' <b>'+D.swap.rows[i][0].toFixed(1)+'</b> vs '+D.swap.rows[i][1].toFixed(1)+'</span>').join('')+'<span>All entries <b>'+D.swap.diag.toFixed(1)+'%</b> vs '+D.swap.off.toFixed(1)+'%</span>';
 renderHM();
 const m=location.hash.match(/step=(\d+)/); show(m?Math.min(330,Math.max(1,+m[1])):330);
 addEventListener('hashchange',()=>{const m=location.hash.match(/step=(\d+)/); if(m)show(Math.min(330,Math.max(1,+m[1])))});

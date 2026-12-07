@@ -18,6 +18,20 @@ A reproduction of **[Useful Memories Become Faulty When Continuously Updated by 
 
 *pass@1 on the 33 tasks for each Table 2 arm: the paper's printed value, the authors' archive (10 samples) and the two fresh runs (1 sample each), under both callers.*
 
+## Findings in plain words
+
+**About the paper**
+- **Evaluation mode.** The paper's §3 says the model sees all its memory entries when solving a task. Table 2's numbers come from a different mode, where the model first picks one entry and then solves with only that one. Under the mode §3 describes, the archived drop is 11.2 points instead of 20.0.
+- **Task pool.** The paper says the 33 tasks were those solved at least 50% of the time without memory. The archive matches a looser rule: solved at least once in 10 tries. That makes the no-memory pass@10 of 33/33 guaranteed by how the tasks were picked.
+- **"Ten runs."** The paper describes ten end-to-end runs. The archive holds one memory evaluated 10 times, which measures variation in the answers but not in how the memory is built.
+- **19-task slice.** The paper describes it as solved at 100% without memory. In the only archived no-memory run, it averages 72.6% per attempt (100% only as best-of-10).
+- **One printed cell.** Epoch-1 pass@10 is printed as 22/33; the archive gives 27/33.
+- **Inconsistent headline figure.** The abstract says GPT-5.4 fails on 54%, §1/§2/L.4 say 46%, and Fig. 2 shows 52.6% accuracy.
+
+**New tests (not in the paper)**
+- **Entry swap (pre-registered).** Each frozen memory entry was tested on all 33 tasks. Entries scored 20.6 points higher on their own task family than on the other five (p = 0.016). The prediction was committed before any swap-matrix call was made.
+- **Overwrite.** The memory shrinks to a single entry, and that entry describes the family of the task just seen in 87% and 89% of steps (two fresh runs), against about 19% expected by chance (sliding the task order).
+
 ## Background (for readers new to the paper)
 
 The paper asks what happens when an LLM agent keeps a written memory of lessons and keeps **rewriting** it as new experience arrives. In the ARC-AGI Stream setup, puzzles are streamed to GPT-5.4 one at a time with their solutions. After each puzzle the model must **consolidate**: rewrite its memory into a short set of lessons (the "Force" setting, where no raw examples are kept). The memory is then frozen and used to solve the 33 puzzles again.
@@ -55,12 +69,13 @@ Table 2 arms, pass@1 % (pass@k in brackets); rows copied from [`results/SUMMARY.
 
 ### Extensions (not in the paper)
 
-- Overwrite: the single memory entry matches the family of the task just streamed at 288/330 and 295/330 steps (two
-  fresh consolidations; circular-shift baseline p = 0.003 each). Automatic TF-IDF matcher, misses kept.
+- Overwrite (summarised above): per-step counts, lags and the circular-shift test in
+  [`results/finding_overwrite.json`](results/finding_overwrite.json) and
+  [`results/finding_overwrite_consol2.json`](results/finding_overwrite_consol2.json). Automatic TF-IDF matcher, misses kept.
 - Family split at epoch 10: other families' change vs no memory is negative with 95% CIs excluding 0 in the archive and
   both fresh runs, both callers; the target-family gain is archive-only.
-- Entry-swap matrix: own-family entry minus the other five, +20.6 points (sign-flip p = 0.016); diagonal 72.7 vs
-  off-diagonal 52.1. Pre-registered before any swap-matrix call:
+- Entry-swap matrix (summarised above): full table, sign test and exploratory section in
+  [`results/swap_matrix.md`](results/swap_matrix.md); pre-registration
   [Hub commit 438fbd0a](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-results-will13cb/commit/438fbd0a014bc2f16523f695e36de761656cc250) (2026-12-05 21:06:22 UTC).
 - Prompt framing of the same one-entry memory under each caller: `results/finding_caliber_prompts.md`.
 

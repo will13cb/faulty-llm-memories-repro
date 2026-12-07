@@ -50,6 +50,16 @@ tags:
 - reproduction
 - arc-agi
 license: mit
+configs:
+- config_name: per_task_outcomes
+  data_files:
+  - split: train
+    path: results/per_task_outcomes_fresh.csv
+  default: true
+- config_name: memory_snapshots
+  data_files:
+  - split: train
+    path: results/memory_snapshots.jsonl
 ---
 
 # ARC-AGI Stream Table 2 reproduction (arXiv:2605.12978v2): results, run outputs and memory snapshots

@@ -3,7 +3,7 @@
 Paper: arXiv 2605.12978v2 (PDF dated 29 Aug 2026, 78 pages). Page numbers are the printed page numbers, which match the
 PDF page index. The whole paper was read, appendices included. Quotes are verbatim.
 Archive = DylanZSZ/Memory-Collapse-Eval @ adf347f, `results/arc_stream-self-eval/` unless another path is given.
-Fresh = the fresh GPT-5.4 run of this reproduction: **one** consolidation, **1 sample** per task and arm, 33 tasks (single-sample SE ≈ ±8.4 pts).
+Fresh = the fresh GPT-5.4 runs of this reproduction: **two** independent consolidations, **1 sample** per task and arm, 33 tasks (single-sample SE ≈ ±8.4 pts). The rows below report the first consolidation (fresh 1); the second (fresh 2) is in `part2_consolidations.md` and `SUMMARY.md` (same folder).
 Fresh results are described as "consistent with" or "not consistent with" archived numbers, never as confirming them.
 
 Status values: **In paper** = the paper states or reports this. **Partly** = the paper covers the general phenomenon;
