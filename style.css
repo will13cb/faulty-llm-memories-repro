@@ -11,3 +11,4 @@ th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertic
 figure{margin:14px 0 26px}figure img{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
 figcaption{color:var(--fg2);font-size:13px;margin-top:4px}footer{color:var(--fg2);font-size:13px;margin-top:40px}
 pre{background:var(--card);padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px}
+hr{border:0;border-top:2px solid var(--line);margin:40px 0 8px}

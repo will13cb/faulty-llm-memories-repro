@@ -64,7 +64,7 @@ def data() -> dict:
 
 
 PAGE = r"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Which memory survives? — arXiv 2605.12978 explainer</title>
 <style>
 :root{color-scheme:light;--bg:#fff;--fg:#191919;--fg2:#5f5f5f;--line:#e2e2e2;--card:#f6f7f9;--ok:#191919;--bad:#ec4647;--hit:#000000;--miss:#d4d4d4;--neg:#ec4647;--pos:#257de0;--mid:#efefef;

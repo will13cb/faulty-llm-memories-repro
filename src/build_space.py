@@ -5,7 +5,10 @@ results/*.md and results/*.json (except the cost ledger), results/figures/*.png,
 index.html, style.css. Run outputs (results/runs/) and call/cost ledgers (results/calls/, results/costs.json) live in the
 results dataset; `python run_all.py fetch-runs` downloads them.
 
-index.html renders results/SUMMARY.md (single source) with the four figures and links. Placeholders
+index.html: title, At a glance (from src/templates/github_README.md), In short (src/templates/in_short.md), Findings in
+plain words (src/templates/findings_plain.md), Key terms (template's Background), Verdict and Interpretation, then the
+detailed evidence: figures and results/SUMMARY.md (single source for the numbers). README.md has the same opening.
+Links open in a new tab (<base target="_blank">) so they work inside the Hugging Face frame. Placeholders
 <!-- WILL WRITES THIS --> are filled from writing/ (src/writing.py); if a file there is empty the placeholder
 is kept and shown as an empty box.
 Usage: python src/build_space.py
@@ -23,6 +26,12 @@ from writing import WRITING, fill_sections
 
 SPACE = ROOT / "space"
 PLAIN = ROOT / "src" / "templates" / "findings_plain.md"   # shared with the GitHub README
+IN_SHORT = ROOT / "src" / "templates" / "in_short.md"      # the participant's "In short" text (Space only)
+GH_TEMPLATE = ROOT / "src" / "templates" / "github_README.md"
+TITLE = "Do LLM memories get worse the more they are rewritten?"
+SUBTITLE = ("A reproduction of arXiv 2605.12978 (Table 2) for the NeurIPS 2026 × Hugging Face ML Intern Repro Hackathon. "
+            "Static page from saved results; no model calls.")
+SHORT_DESCRIPTION = "Rewritten LLM memory hurts: reproduced, likely cause found"
 DATASET = "Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-results-will13cb"
 TRACES = "Neurips-2026-MLIntern-Repro/repro-2605.12978-arc-stream-traces-will13cb"
 AUTHOR = "https://github.com/DylanZSZ/Memory-Collapse-Eval/tree/adf347f67a81a19fc71d2529d09108c71a1f9712"
@@ -104,7 +113,8 @@ nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 18px}nav a{text-decor
 th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--card)}
 figure{margin:14px 0 26px}figure img{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px}
 figcaption{color:var(--fg2);font-size:13px;margin-top:4px}footer{color:var(--fg2);font-size:13px;margin-top:40px}
-pre{background:var(--card);padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px}"""
+pre{background:var(--card);padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px}
+hr{border:0;border-top:2px solid var(--line);margin:40px 0 8px}"""
 
 RUN = """uv sync --frozen                     # installs Python 3.14 (from .python-version) and the locked packages
 uv run python run_all.py fetch-runs  # downloads results/runs/ and results/calls/ from the results dataset
@@ -128,27 +138,50 @@ def table2_from_summary() -> str:
     return "\n".join(rows)
 
 
+def template_section(start: str, stop: str, heading: str | None = None) -> str:
+    """Lines of the GitHub README template from the line starting with `start` up to (not including) the first later
+    line starting with `stop`, blank lines trimmed; optionally with the first line replaced by `heading`."""
+    lines = GH_TEMPLATE.read_text(encoding="utf-8").splitlines()
+    i = next(k for k, l in enumerate(lines) if l.startswith(start))
+    j = next(k for k in range(i + 1, len(lines)) if lines[k].startswith(stop))
+    sec = lines[i:j]
+    if heading:
+        sec[0] = heading
+    return "\n".join(sec).strip("\n")
+
+
+def opening_sections() -> str:
+    """At a glance, In short, Findings in plain words, Key terms (shared by the Space README and page)."""
+    glance = template_section("## At a glance", "![")
+    terms = template_section("## Background", "## ", "## Key terms")
+    return "\n\n".join([glance, IN_SHORT.read_text(encoding="utf-8").strip("\n"),
+                        PLAIN.read_text(encoding="utf-8").strip("\n"), terms])
+
+
 def readme(printed_rows: str) -> str:
     links = "\n".join(f"- [{t}]({u})" for t, u in LINKS)
     table2, prereg, traces = table2_from_summary(), PREREG, f"https://huggingface.co/datasets/{TRACES}"
-    plain = PLAIN.read_text(encoding="utf-8").rstrip("\n")
+    opening = opening_sections()
     return f"""---
 title: Repro 2605.12978 ARC-AGI Stream (will13cb)
 sdk: static
 pinned: false
+short_description: "{SHORT_DESCRIPTION}"
 ---
 
-# Reproduction of arXiv 2605.12978, Table 2 (ARC-AGI Stream, GPT-5.4)
+# {TITLE}
 
-Static results page (no model calls): `index.html`. Full summary with sources: [results/SUMMARY.md](results/SUMMARY.md).
+{SUBTITLE}
 
 {links}
 
-**Callers.** 2-stage = the harness first selects one memory entry, then solves with it (the caller used for Table 2); 1-stage = all memory entries in context, as described in the paper's §3 ("At evaluation we provide all memory entries in context").
-
-{plain}
+{opening}
 
 ## Verdict
+
+{PLACEHOLDER}
+
+## Interpretation
 
 {PLACEHOLDER}
 
@@ -248,10 +281,6 @@ From `results/printed_vs_archive.json`. "within 0.06" = two-step rounding (e.g. 
 | `results/*.json`, `results/*.md` | outputs of the scripts in `src/` |
 | `results/figures/` | the four figures (`src/make_figures.py`) |
 | `notes/my_notes.pdf` | my reading notes on the paper |
-
-## Interpretation
-
-{PLACEHOLDER}
 """
 
 
@@ -283,19 +312,31 @@ def main() -> None:
     summary = fill_sections((ROOT / "results" / "SUMMARY.md").read_text())
     (SPACE / "results" / "SUMMARY.md").write_text(summary, encoding="utf-8")
     shutil.copytree(WRITING, SPACE / "writing", ignore=shutil.ignore_patterns("takeaway.md"))   # takeaway: form only
-    body = md_to_html(summary.split("\n", 1)[1])          # drop the H1; the page has its own
+    # SUMMARY.md split at its "## " headings: intro (before the first one), then one entry per section
+    parts = re.split(r"^(?=## )", summary.split("\n", 1)[1], flags=re.M)   # drop the H1; the page has its own
+    intro, sec = parts[0], {p.split("\n", 1)[0][3:].strip(): p for p in parts[1:]}
+    assert list(sec) == ["Verdict", "Reproduced", "Extensions", "Interpretation"], list(sec)
+    callers = re.search(r"^\*\*Callers\.\*\*.*\n", intro, flags=re.M)   # the Key terms table covers the callers
+    intro = intro.replace(callers.group(0), "") if callers else intro
     nav = "".join(f'<a href="{html.escape(u)}">{html.escape(t)}</a>' for t, u in LINKS)
     figs = "".join(f'<figure><img src="results/figures/{f}" alt="{html.escape(c)}" loading="lazy">'
                    f"<figcaption>{html.escape(c)}</figcaption></figure>" for f, c in FIGS)
     page = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Repro 2605.12978: ARC-AGI Stream, Table 2</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<h1>Reproduction of arXiv 2605.12978, Table 2</h1>
-<p class="sub">ARC-AGI Stream, GPT-5.4, authors' harness at adf347f. Static page from saved results; no model calls.</p>
+<h1>{html.escape(TITLE)}</h1>
+<p class="sub">{html.escape(SUBTITLE)}</p>
 <nav>{nav}</nav>
-{md_to_html(PLAIN.read_text(encoding="utf-8"))}
-{body.replace("<h2>Reproduced</h2>", "<h2>Figures</h2>" + figs + "<h2>Reproduced</h2>", 1)}
+{md_to_html(opening_sections())}
+{md_to_html(sec["Verdict"])}
+{md_to_html(sec["Interpretation"])}
+<hr>
+<p class="sub">The rest of this page is the detailed evidence: figures, tables, method and cost.</p>
+<h2>Figures</h2>{figs}
+{md_to_html(intro)}
+{md_to_html(sec["Reproduced"])}
+{md_to_html(sec["Extensions"])}
 <h2>Run it</h2>
 <p>Python 3.14 (<code>.python-version</code>); uv installs it. <code>free</code> takes about a minute and needs no API key.
 The paid steps need <code>OPENAI_API_KEY</code>.</p>

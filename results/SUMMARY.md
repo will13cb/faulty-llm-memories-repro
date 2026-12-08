@@ -71,7 +71,7 @@ Sources: `archive_recompute.json`, `finding_caliber.json`, `fresh_gpt54_fresh_ch
 ### "Ten runs" (`finding_ten_runs.json`)
 
 - Description mismatch: the paper says "ten end-to-end runs" (Table 2 caption p.6; L.1 p.73); the archived cells are 10
-  samples on one memory. This is the finding; nothing else is claimed about the error bars.
+  samples on one memory.
 - Archive 19-task, ep10 2-stage: one memory × 10 samples 55.8 ± 7.1 vs 10 independent consolidations × 1 sample
   58.9 ± 9.9 (47.4–78.9). Not statistically distinguishable at n = 10 (equal-variance permutation p = 0.42).
 
