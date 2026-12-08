@@ -9,7 +9,7 @@ A reproduction of **[Useful Memories Become Faulty When Continuously Updated by 
 | | |
 |---|---|
 | **Claim tested** | GPT-5.4 solves fewer ARC-AGI Stream puzzles after its memory has been rewritten many times: 58.5% with no memory → 38.5% after 10 epochs of updates (33 tasks) |
-| **Verdict** | **Partially reproduced** (details below) |
+| **Verdict** | **Verified**: the decline reproduces; several printed details do not match the archive (see below) |
 | **What was done** | Recomputed every Table 2 number from the authors' archived outputs; ran the authors' code again with GPT-5.4 (2 new memories, 1 sample per task); 4 extension analyses, one pre-registered |
 | **Scale and cost** | 33 tasks, 1 model; $15.39 of OpenAI API calls, no GPU |
 | **Reproducible** | `uv sync --frozen && uv run python run_all.py fetch-runs && uv run python run_all.py free` regenerates every result file byte-for-byte in about a minute, without an API key |
