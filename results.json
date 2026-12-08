@@ -1,0 +1,24 @@
+{
+  "claim_id": "2605.12978/table-2",
+  "reported": {
+    "no_memory_pass1": 58.5,
+    "ep10_pass1": 38.5,
+    "no_memory_pass10": 33,
+    "ep10_pass10": 20
+  },
+  "measured_archive": {
+    "no_memory_pass1": 58.48,
+    "ep10_pass1": 38.48,
+    "no_memory_pass10": 33,
+    "ep10_pass10": 20
+  },
+  "measured_fresh_ep10_pass1_2stage": [
+    30.3,
+    33.3
+  ],
+  "measured_fresh_no_memory_pass1": 63.6,
+  "tolerance": 0.1,
+  "entrypoint": "python run_all.py free",
+  "hardware": "CPU only (OpenAI API for fresh runs)",
+  "runtime_min": 1
+}

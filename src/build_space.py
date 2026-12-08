@@ -42,7 +42,7 @@ LINKS = [("Explainer (interactive, one screen)", "https://huggingface.co/spaces/
          ("Paper: arXiv 2605.12978", "https://arxiv.org/abs/2605.12978"),
          ("Authors' code @ adf347f", AUTHOR)]
 PLACEHOLDER = "<!-- WILL WRITES THIS -->"
-COPY = ["run_all.py", "pyproject.toml", "uv.lock", "requirements.txt", ".python-version", "publish_exclude.txt"]
+COPY = ["run_all.py", "results.json", "pyproject.toml", "uv.lock", "requirements.txt", ".python-version", "publish_exclude.txt"]
 NOT_IN_SPACE = {"costs.json"}          # call/cost ledgers -> dataset
 FIGS = [("fig_a_table2.png", "Table 2 arms: paper vs archive vs fresh GPT-5.4 runs, 2-stage and 1-stage callers."),
         ("fig_b_callers.png", "The same memories read by the two callers, 33-task and 19-task lines."),
@@ -275,6 +275,7 @@ From `results/printed_vs_archive.json`. "within 0.06" = two-step rounding (e.g. 
 | Path | What it is |
 |---|---|
 | `run_all.py` | single entry point: `free` (analyses, figures), `fetch-runs`, `fresh` (paid, capped) |
+| `results.json` | machine-readable summary of the Table 2 claim: paper, archive and fresh values (`src/make_results_json.py`) |
 | `src/` | analysis scripts, metering proxy, harness driver, figure and Space builders |
 | `results/SUMMARY.md` | every headline number with its source file |
 | `results/paper_coverage.md` | what the paper already covers, row by row, with page references |

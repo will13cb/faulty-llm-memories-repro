@@ -39,6 +39,7 @@ import finding_ten_runs  # noqa: E402
 import swap_matrix  # noqa: E402
 import finding_overwrite  # noqa: E402
 import finding_selection  # noqa: E402
+import make_results_json  # noqa: E402
 import harness  # noqa: E402
 import make_figures  # noqa: E402
 import tracks  # noqa: E402
@@ -96,6 +97,9 @@ def free_stages() -> None:
         export_tables.main()
         banner("figures (results/figures/*.png)")
         make_figures.main()
+    if (RESULTS / "fresh_gpt54_fresh_check.json").exists():
+        banner("results.json (machine-readable Table 2 claim summary, repo root)")
+        make_results_json.main()
 
 
 def fresh(a: argparse.Namespace) -> None:

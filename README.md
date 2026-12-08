@@ -124,6 +124,7 @@ uv run python run_all.py free        # all free analyses + figures, about 1 minu
 | Path | What it is |
 |---|---|
 | `run_all.py` | single entry point: `free` (analyses, figures), `fetch-runs`, `fresh` (paid, capped) |
+| `results.json` | machine-readable summary of the Table 2 claim: paper, archive and fresh values (`src/make_results_json.py`) |
 | `src/` | analysis scripts, metering proxy, harness driver, figure and Space builders |
 | `results/SUMMARY.md` | every headline number with its source file |
 | `results/paper_coverage.md` | what the paper already covers, row by row, with page references |
